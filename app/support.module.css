@@ -1,0 +1,87 @@
+.page {
+  min-height: 80vh;
+  background: var(--bg);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg) 100%);
+  padding: 72px 0 56px;
+}
+
+.heroInner,
+.content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-full);
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 0.813rem;
+  font-weight: 700;
+}
+
+.title {
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.063rem;
+  line-height: 1.7;
+  max-width: 680px;
+}
+
+.content {
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
+.section {
+  padding: 28px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.section p,
+.section li {
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.section ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.mailLink {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 52px 0 40px;
+  }
+
+  .section {
+    padding: 22px;
+  }
+}
