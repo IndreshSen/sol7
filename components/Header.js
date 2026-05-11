@@ -31,6 +31,7 @@ export default function Header() {
           <Link href="/community" className={styles.navLink} onClick={() => setMenuOpen(false)}>Community</Link>
           <Link href="/teachers" className={styles.navLink} onClick={() => setMenuOpen(false)}>Teachers</Link>
           <Link href="/about" className={styles.navLink} onClick={() => setMenuOpen(false)}>About Us</Link>
+         
         </nav>
 
         <div className={styles.actions}>
@@ -42,7 +43,8 @@ export default function Header() {
           >
             <PlayStoreIcon width={18} height={18} /> Get App
           </a>
-          
+           <Link href="/login" className={styles.loginbtn} onClick={() => setMenuOpen(false)}>Login</Link>
+
           <button className={styles.hamburger} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle Menu">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d={menuOpen ? "M18 6L6 18M6 6l12 12" : "M3 12h18M3 6h18M3 18h18"} />
