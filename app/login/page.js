@@ -125,7 +125,7 @@ export default function LoginPage() {
   };
 
   const callSigninApi = async (payload) => {
-    const signinPaths = ['/auth/signin', '/auth/login', '/signin', '/login'];
+    const signinPaths = ['/api/login', '/auth/signin', '/auth/login', '/signin', '/login'];
 
     for (const path of signinPaths) {
       try {
@@ -147,7 +147,7 @@ export default function LoginPage() {
         }
 
         if (response.status !== 404) {
-          throw new Error(data?.message || 'Request failed. Please check details and try again.');
+          throw new Error(data?.error || data?.message || 'Request failed. Please check details and try again.');
         }
       } catch (requestError) {
         if (requestError.message !== 'Failed to fetch') {
@@ -260,9 +260,24 @@ export default function LoginPage() {
           password: formData.password,
         };
         const data = await callSigninApi(payload);
+        
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
+        
         persistUserIdentity(data, payload.email);
-        setSuccess(data?.message || 'Login successful.');
-        router.push('/');
+        
+        if (data.rewarded) {
+          alert(`You earned ${data.earnedCoins} SolCoins for your daily login streak!`);
+        }
+        
+        setSuccess('Login successful.');
+        
+        if (data.isNewUser) {
+          router.push(`/Onboarding?userId=${encodeURIComponent(data.user?.id || '')}`);
+        } else {
+          router.push('/');
+        }
       }
     } catch (submitError) {
       setError(submitError.message || 'Something went wrong.');
@@ -349,17 +364,7 @@ export default function LoginPage() {
       <div className={styles.bgGlowLeft} />
       <div className={styles.bgGlowRight} />
 
-      <header className={styles.topRow}>
-        <div className={styles.brandWrap}>
-          <button type="button" className={styles.backBtn} onClick={goBack} aria-label="Go back">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <p className={styles.brand}>SOL7</p>
-        </div>
-        <p className={styles.tagline}>Join the elite student marketplace</p>
-      </header>
+
 
       <main className={styles.main}>
         <div className={styles.card}>
@@ -541,14 +546,7 @@ export default function LoginPage() {
         </div>
       </main>
 
-      <footer className={styles.footer}>
-        <p className={styles.footerCopy}>(c) 2024 SOL7 Student Marketplace. Built for students, by students.</p>
-        <div className={styles.footerLinks}>
-          <a href="/privacy">Privacy Policy</a>
-          <a href="/terms-and-conditions">Terms of Service</a>
-          <a href="/help-center">Student Safety</a>
-        </div>
-      </footer>
+
     </section>
   );
 }

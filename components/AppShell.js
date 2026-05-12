@@ -6,10 +6,10 @@ import Footer from '@/components/Footer';
 
 export default function AppShell({ children }) {
   const pathname = usePathname();
-  const isAuthPage = pathname === '/login';
-
-  if (isAuthPage) {
-    return <main>{children}</main>;
+  
+  // Hide global Header/Footer for the profile dashboard
+  if (pathname === '/profile' || pathname.startsWith('/profile/')) {
+    return <>{children}</>;
   }
 
   return (
