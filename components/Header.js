@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Header.module.css';
@@ -8,6 +8,38 @@ import PlayStoreIcon from './PlayStoreIcon';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const syncLoginState = () => {
+      if (typeof window === 'undefined') {
+        return;
+      }
+
+      const keys = ['userId', 'user_id', 'uid', 'id'];
+      const hasDirectId = keys.some((key) => {
+        const value = localStorage.getItem(key);
+        return Boolean(value && value.trim());
+      });
+
+      let hasUserObjectId = false;
+      try {
+        const userRaw = localStorage.getItem('user');
+        if (userRaw) {
+          const user = JSON.parse(userRaw);
+          hasUserObjectId = Boolean(user?.id || user?.userId || user?.user_id);
+        }
+      } catch {
+        hasUserObjectId = false;
+      }
+
+      setIsLoggedIn(hasDirectId || hasUserObjectId);
+    };
+
+    syncLoginState();
+    window.addEventListener('storage', syncLoginState);
+    return () => window.removeEventListener('storage', syncLoginState);
+  }, []);
 
   return (
     <header className={styles.header}>
@@ -43,7 +75,13 @@ export default function Header() {
           >
             <PlayStoreIcon width={18} height={18} /> Get App
           </a>
-           <Link href="/login" className={styles.loginbtn} onClick={() => setMenuOpen(false)}>Login</Link>
+          <Link
+            href={isLoggedIn ? "/profile" : "/login"}
+            className={styles.loginbtn}
+            onClick={() => setMenuOpen(false)}
+          >
+            {isLoggedIn ? 'Profile' : 'Login'}
+          </Link>
 
           <button className={styles.hamburger} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle Menu">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -9,6 +9,27 @@ import { auth, googleProvider } from '@/lib/firebase';
 const API_BASE_URL = 'http://192.168.29.45:5000';
 const OTP_LENGTH = 6;
 
+const extractUserId = (responseData) => {
+  const candidates = [
+    responseData?.userId,
+    responseData?.user_id,
+    responseData?.id,
+    responseData?.data?.userId,
+    responseData?.data?.user_id,
+    responseData?.data?.id,
+    responseData?.user?.id,
+    responseData?.data?.user?.id,
+  ];
+
+  for (const value of candidates) {
+    if (value !== undefined && value !== null && String(value).trim() !== '') {
+      return String(value).trim();
+    }
+  }
+
+  return '';
+};
+
 export default function LoginPage() {
   const router = useRouter();
   const otpRefs = useRef([]);
@@ -30,6 +51,46 @@ export default function LoginPage() {
   });
 
   const [otpDigits, setOtpDigits] = useState(Array(OTP_LENGTH).fill(''));
+
+  const persistUserIdentity = (responseData, fallbackEmail = '') => {
+    if (typeof window === 'undefined') {
+      return '';
+    }
+
+    const userId = extractUserId(responseData);
+    const email =
+      responseData?.email ||
+      responseData?.data?.email ||
+      responseData?.user?.email ||
+      responseData?.data?.user?.email ||
+      fallbackEmail ||
+      '';
+
+    if (userId) {
+      localStorage.setItem('userId', userId);
+      localStorage.setItem('user_id', userId);
+      localStorage.setItem('id', userId);
+      localStorage.setItem('uid', userId);
+    }
+
+    if (userId || email) {
+      let existingUser = {};
+      try {
+        existingUser = JSON.parse(localStorage.getItem('user') || '{}');
+      } catch {
+        existingUser = {};
+      }
+
+      const mergedUser = {
+        ...existingUser,
+        ...(userId ? { id: userId, userId } : {}),
+        ...(email ? { email } : {}),
+      };
+      localStorage.setItem('user', JSON.stringify(mergedUser));
+    }
+
+    return userId;
+  };
 
   const updateField = (field, value) => {
     setFormData((prev) => ({
@@ -179,6 +240,7 @@ export default function LoginPage() {
           };
 
           const data = await registerWithOtp(payload);
+          const freshUserId = persistUserIdentity(data, payload.email);
           setSuccess(data?.message || 'Registration successful.');
           resetOtpState();
           setFormData((prev) => ({
@@ -186,7 +248,11 @@ export default function LoginPage() {
             fullName: '',
             password: '',
           }));
-          router.push('/Onboarding');
+          router.push(
+            freshUserId
+              ? `/Onboarding?userId=${encodeURIComponent(freshUserId)}`
+              : '/Onboarding'
+          );
         }
       } else {
         const payload = {
@@ -194,6 +260,7 @@ export default function LoginPage() {
           password: formData.password,
         };
         const data = await callSigninApi(payload);
+        persistUserIdentity(data, payload.email);
         setSuccess(data?.message || 'Login successful.');
         router.push('/');
       }

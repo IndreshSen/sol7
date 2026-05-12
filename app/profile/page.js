@@ -23,13 +23,6 @@ export default function EditProfilePage() {
   return (
     <section className={styles.wrapper}>
       <header className={styles.header}>
-        <div className={styles.leftHeader}>
-          <button className={styles.backBtn} type="button">
-            {'<-'}
-          </button>
-          <h2 className={styles.logo}>SOL7</h2>
-        </div>
-
         <nav className={styles.nav}>
           <button className={styles.activeNav} type="button">
             Edit Profile

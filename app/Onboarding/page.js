@@ -1,9 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import styles from './page.module.css';
 
 export default function ExamSelectionPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [selectedExam, setSelectedExam] = useState('');
   const [loading, setLoading] = useState(false);
@@ -11,6 +14,17 @@ export default function ExamSelectionPage() {
   const [success, setSuccess] = useState('');
 
   const getStoredUserId = () => {
+    const queryUserId = String(searchParams.get('userId') || '').trim();
+    if (queryUserId) {
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('userId', queryUserId);
+        localStorage.setItem('user_id', queryUserId);
+        localStorage.setItem('id', queryUserId);
+        localStorage.setItem('uid', queryUserId);
+      }
+      return queryUserId;
+    }
+
     if (typeof window === 'undefined') {
       return '';
     }
@@ -88,6 +102,7 @@ export default function ExamSelectionPage() {
       setSuccess(
         data?.message || 'Onboarding saved successfully.'
       );
+      router.push('/community');
 
     } catch (requestError) {
 
