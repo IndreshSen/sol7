@@ -1,13 +1,65 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { signInWithPopup, signInWithRedirect } from 'firebase/auth';
 import styles from './page.module.css';
 import { auth, googleProvider } from '@/lib/firebase';
+import { broadcastAuthChange, readLoggedInFromStorage } from '@/lib/authBroadcast';
 
-const API_BASE_URL = 'http://192.168.29.45:5000';
 const OTP_LENGTH = 6;
+
+const extractToken = (responseData) => {
+  const candidates = [
+    responseData?.token,
+    responseData?.access_token,
+    responseData?.accessToken,
+    responseData?.jwt,
+    responseData?.data?.token,
+    responseData?.data?.access_token,
+  ];
+  for (const value of candidates) {
+    if (value !== undefined && value !== null && String(value).trim() !== '') {
+      return String(value).trim();
+    }
+  }
+  return '';
+};
+
+/** Best-effort user id from JWT payload (no verification). */
+const userIdFromJwt = (token) => {
+  if (!token || typeof token !== 'string') {
+    return '';
+  }
+  const parts = token.split('.');
+  if (parts.length < 2) {
+    return '';
+  }
+  try {
+    const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const payload = JSON.parse(atob(padded));
+    const sub = payload.sub ?? payload.user_id ?? payload.userId ?? payload.id ?? payload.uid;
+    if (sub !== undefined && sub !== null && String(sub).trim() !== '') {
+      return String(sub).trim();
+    }
+  } catch {
+    return '';
+  }
+  return '';
+};
+
+/** Merge `{ data: { ... } }` envelopes so tokens and ids are visible at top level. */
+const normalizeAuthResponse = (raw) => {
+  if (!raw || typeof raw !== 'object') {
+    return raw;
+  }
+  const inner = raw.data ?? raw.payload ?? raw.result;
+  if (inner && typeof inner === 'object' && !Array.isArray(inner)) {
+    return { ...raw, ...inner };
+  }
+  return raw;
+};
 
 const extractUserId = (responseData) => {
   const candidates = [
@@ -27,14 +79,15 @@ const extractUserId = (responseData) => {
     }
   }
 
-  return '';
+  const token = extractToken(responseData);
+  return userIdFromJwt(token);
 };
 
 export default function LoginPage() {
   const router = useRouter();
   const otpRefs = useRef([]);
 
-  const [isSignup, setIsSignup] = useState(true);
+  const [isSignup, setIsSignup] = useState(false);
   const [otpStep, setOtpStep] = useState(false);
   const [pendingSignup, setPendingSignup] = useState(null);
 
@@ -52,7 +105,17 @@ export default function LoginPage() {
 
   const [otpDigits, setOtpDigits] = useState(Array(OTP_LENGTH).fill(''));
 
-  const persistUserIdentity = (responseData, fallbackEmail = '') => {
+  useEffect(() => {
+    if (readLoggedInFromStorage()) {
+      router.replace('/profile');
+    }
+  }, [router]);
+
+  const persistUserIdentity = (
+    responseData,
+    fallbackEmail = '',
+    fallbackName = ''
+  ) => {
     if (typeof window === 'undefined') {
       return '';
     }
@@ -81,13 +144,28 @@ export default function LoginPage() {
         existingUser = {};
       }
 
+      const nameFromApi =
+        responseData?.name ||
+        responseData?.fullName ||
+        responseData?.full_name ||
+        responseData?.user?.name ||
+        responseData?.data?.name ||
+        responseData?.user?.fullName ||
+        responseData?.data?.fullName ||
+        (fallbackName ? String(fallbackName).trim() : '');
+
       const mergedUser = {
         ...existingUser,
         ...(userId ? { id: userId, userId } : {}),
         ...(email ? { email } : {}),
+        ...(nameFromApi
+          ? { name: String(nameFromApi).trim(), fullName: String(nameFromApi).trim() }
+          : {}),
       };
       localStorage.setItem('user', JSON.stringify(mergedUser));
     }
+
+    broadcastAuthChange();
 
     return userId;
   };
@@ -111,7 +189,41 @@ export default function LoginPage() {
     setSuccess('');
 
     try {
-      await signInWithPopup(auth, googleProvider);
+      const credential = await signInWithPopup(auth, googleProvider);
+      const u = credential?.user;
+      if (u?.uid) {
+        localStorage.setItem('userId', u.uid);
+        localStorage.setItem('uid', u.uid);
+        try {
+          const prev = JSON.parse(localStorage.getItem('user') || '{}');
+          localStorage.setItem(
+            'user',
+            JSON.stringify({
+              ...prev,
+              id: u.uid,
+              userId: u.uid,
+              email: u.email || prev.email || '',
+              name: u.displayName || prev.name || '',
+              displayName: u.displayName || prev.displayName || '',
+              photoURL: u.photoURL || prev.photoURL || '',
+            })
+          );
+        } catch {
+          localStorage.setItem(
+            'user',
+            JSON.stringify({
+              id: u.uid,
+              userId: u.uid,
+              email: u.email || '',
+              name: u.displayName || '',
+              displayName: u.displayName || '',
+              photoURL: u.photoURL || '',
+            })
+          );
+        }
+      }
+      broadcastAuthChange();
+      setGoogleLoading(false);
       router.push('/');
       router.refresh();
     } catch (err) {
@@ -125,38 +237,26 @@ export default function LoginPage() {
   };
 
   const callSigninApi = async (payload) => {
-    const signinPaths = ['/api/login', '/auth/signin', '/auth/login', '/signin', '/login'];
+    const response = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
 
-    for (const path of signinPaths) {
-      try {
-        const response = await fetch(`${API_BASE_URL}${path}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-
-        let data = {};
-        try {
-          data = await response.json();
-        } catch {
-          data = {};
-        }
-
-        if (response.ok) {
-          return data;
-        }
-
-        if (response.status !== 404) {
-          throw new Error(data?.error || data?.message || 'Request failed. Please check details and try again.');
-        }
-      } catch (requestError) {
-        if (requestError.message !== 'Failed to fetch') {
-          throw requestError;
-        }
-      }
+    let data = {};
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
     }
 
-    throw new Error(`Could not connect to backend at ${API_BASE_URL}.`);
+    if (response.ok) {
+      return data;
+    }
+
+    throw new Error(
+      data?.error || data?.message || 'Request failed. Please check details and try again.'
+    );
   };
 
   const sendOtp = async (signupPayload) => {
@@ -174,17 +274,28 @@ export default function LoginPage() {
     }
 
     if (!otpResponse.ok) {
-      throw new Error(otpData?.message || 'Failed to send OTP. Please try again.');
+      throw new Error(
+        otpData?.message ||
+          otpData?.error ||
+          otpData?.data?.message ||
+          'Failed to send OTP. Please try again.'
+      );
     }
 
     return otpData;
   };
 
-  const registerWithOtp = async ({ name, email, password, otp }) => {
+  const registerWithOtp = async ({ name, email, password, otp, fullName }) => {
     const response = await fetch('/api/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password, otp }),
+      body: JSON.stringify({
+        name,
+        fullName: fullName || name,
+        email,
+        password,
+        otp,
+      }),
     });
 
     let data = {};
@@ -195,10 +306,15 @@ export default function LoginPage() {
     }
 
     if (!response.ok) {
-      throw new Error(data?.message || 'OTP verification failed.');
+      throw new Error(
+        data?.message ||
+          data?.error ||
+          data?.data?.message ||
+          'OTP verification failed.'
+      );
     }
 
-    return data;
+    return normalizeAuthResponse(data);
   };
 
   const handleSubmit = async (event) => {
@@ -212,6 +328,7 @@ export default function LoginPage() {
         if (!otpStep) {
           const signupPayload = {
             name: formData.fullName.trim(),
+            fullName: formData.fullName.trim(),
             email: formData.email.trim(),
             password: formData.password,
           };
@@ -234,13 +351,22 @@ export default function LoginPage() {
 
           const payload = {
             name: pendingSignup?.name || formData.fullName.trim(),
+            fullName: pendingSignup?.fullName || formData.fullName.trim(),
             email: pendingSignup?.email || formData.email.trim(),
             password: pendingSignup?.password || formData.password,
             otp,
           };
 
           const data = await registerWithOtp(payload);
-          const freshUserId = persistUserIdentity(data, payload.email);
+          const authToken = extractToken(data);
+          if (authToken) {
+            localStorage.setItem('token', authToken);
+          }
+          const freshUserId = persistUserIdentity(
+            data,
+            payload.email,
+            payload.name || payload.fullName || ''
+          );
           setSuccess(data?.message || 'Registration successful.');
           resetOtpState();
           setFormData((prev) => ({
@@ -260,11 +386,12 @@ export default function LoginPage() {
           password: formData.password,
         };
         const data = await callSigninApi(payload);
-        
-        if (data.token) {
-          localStorage.setItem('token', data.token);
+
+        const authToken = extractToken(data);
+        if (authToken) {
+          localStorage.setItem('token', authToken);
         }
-        
+
         persistUserIdentity(data, payload.email);
         
         if (data.rewarded) {
@@ -274,7 +401,12 @@ export default function LoginPage() {
         setSuccess('Login successful.');
         
         if (data.isNewUser) {
-          router.push(`/Onboarding?userId=${encodeURIComponent(data.user?.id || '')}`);
+          const onboardingId = extractUserId(data) || data.user?.id || '';
+          router.push(
+            onboardingId
+              ? `/Onboarding?userId=${encodeURIComponent(onboardingId)}`
+              : '/Onboarding'
+          );
         } else {
           router.push('/');
         }
@@ -498,13 +630,17 @@ export default function LoginPage() {
               </>
             )}
 
-            <button className={styles.primaryBtn} type="submit" disabled={formLoading}>
+            <button
+              className={styles.primaryBtn}
+              type="submit"
+              disabled={formLoading}
+            >
               {formLoading
                 ? 'Please wait...'
                 : isOtpEntry
                   ? 'Verify OTP'
                   : isSignup
-                    ? 'Send OTP'
+                    ? 'Create Account'
                     : 'Sign In'}
             </button>
           </form>
@@ -528,21 +664,38 @@ export default function LoginPage() {
           {error ? <p className={styles.errorText}>{error}</p> : null}
           {success ? <p className={styles.successText}>{success}</p> : null}
 
-          <p className={styles.switchText}>
-            {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
+          <div className={styles.switchText}>
+            <span className={styles.switchPrompt}>
+              {isSignup ? 'Already have an account?' : "Don't have an account?"}
+            </span>{' '}
             <button
               type="button"
               className={styles.switchBtn}
               onClick={() => {
+                // Switch mode
                 setIsSignup((prev) => !prev);
+
+                // Reset all states
                 setError('');
                 setSuccess('');
+                setFormLoading(false);
+                setGoogleLoading(false);
+                setShowPassword(false);
+
+                // Reset OTP state
                 resetOtpState();
+
+                // Clear form
+                setFormData({
+                  fullName: '',
+                  email: '',
+                  password: '',
+                });
               }}
             >
               {isSignup ? 'Sign In' : 'Sign Up'}
             </button>
-          </p>
+          </div>
         </div>
       </main>
 

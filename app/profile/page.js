@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { signOut } from 'firebase/auth';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
+import { broadcastAuthChange, clearAuthCookies } from '@/lib/authBroadcast';
 import styles from './page.module.css';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -105,10 +106,111 @@ const Icons = {
   )
 };
 
+function readStoredUser() {
+  try {
+    return JSON.parse(localStorage.getItem('user') || '{}');
+  } catch {
+    return {};
+  }
+}
+
 export default function ProfilePage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState('Posts');
   const [logoutLoading, setLogoutLoading] = useState(false);
+  const [displayName, setDisplayName] = useState('Student');
+  const [profileEmail, setProfileEmail] = useState('');
+  const [avatarSrc, setAvatarSrc] = useState(
+    'https://ui-avatars.com/api/?name=Student&background=040817&color=fff&size=200'
+  );
+  const [studyGoal, setStudyGoal] = useState('');
+  const [savedItems, setSavedItems] = useState([]);
+  const [loadingSaved, setLoadingSaved] = useState(false);
+
+  const syncProfileFromAuth = useCallback(() => {
+    const stored = readStoredUser();
+    const firebaseUser = auth?.currentUser ?? null;
+
+    const email =
+      firebaseUser?.email?.trim() ||
+      stored.email?.trim() ||
+      '';
+
+    let name =
+      firebaseUser?.displayName?.trim() ||
+      stored.name?.trim() ||
+      stored.fullName?.trim() ||
+      stored.full_name?.trim() ||
+      stored.displayName?.trim() ||
+      '';
+
+    if (!name && email) {
+      name = email.split('@')[0] || '';
+    }
+    if (!name) {
+      name = 'Student';
+    }
+
+    setDisplayName(name);
+    setProfileEmail(email);
+    setStudyGoal(stored.studyGoal || stored.goal || stored.examGoal || '');
+
+    const photo =
+      firebaseUser?.photoURL ||
+      stored.photoURL?.trim() ||
+      `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=040817&color=fff&size=200`;
+    setAvatarSrc(photo);
+
+    // If no user is found in either Firebase or localStorage, redirect to login
+    const hasUid = !!(firebaseUser?.uid || stored.id || stored.userId || stored.uid || stored.user_id);
+    const hasEmail = !!(firebaseUser?.email || stored.email);
+    
+    if (!hasUid && !hasEmail && !firebaseUser) {
+      // Check if we are in the browser before redirecting
+      if (typeof window !== 'undefined') {
+        router.push('/login');
+      }
+    }
+  }, [router]);
+  useEffect(() => {
+    syncProfileFromAuth();
+    const unsub = auth
+      ? onAuthStateChanged(auth, () => syncProfileFromAuth())
+      : () => {};
+    const onStorage = () => syncProfileFromAuth();
+    window.addEventListener('storage', onStorage);
+    return () => {
+      unsub();
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [syncProfileFromAuth]);
+
+  useEffect(() => {
+    if (activeTab === 'Saved') {
+      const fetchSaved = async () => {
+        const uid = getStoredUserId();
+        if (!uid) return;
+        
+        setLoadingSaved(true);
+        try {
+          const token = localStorage.getItem('token');
+          const headers = {};
+          if (token) headers.Authorization = `Bearer ${token}`;
+
+          const res = await fetch(`/api/users/${encodeURIComponent(uid)}/saved`, { headers });
+          if (res.ok) {
+            const json = await res.json();
+            setSavedItems(json.data || []);
+          }
+        } catch (err) {
+          console.error('Error fetching saved items:', err);
+        } finally {
+          setLoadingSaved(false);
+        }
+      };
+      fetchSaved();
+    }
+  }, [activeTab]);
 
   const handleLogout = async () => {
     setLogoutLoading(true);
@@ -116,9 +218,10 @@ export default function ProfilePage() {
       if (auth) {
         await signOut(auth).catch(() => { });
       }
-      const keysToRemove = ['user', 'userId', 'user_id', 'id', 'uid'];
+      const keysToRemove = ['user', 'userId', 'user_id', 'id', 'uid', 'token'];
       keysToRemove.forEach(key => localStorage.removeItem(key));
-      window.dispatchEvent(new Event('storage'));
+      clearAuthCookies();
+      broadcastAuthChange();
       router.push('/login');
     } catch (error) {
       console.error('Logout error:', error);
@@ -188,18 +291,23 @@ export default function ProfilePage() {
               {/* PROFILE CARD */}
               <div className={`${styles.card} ${styles.profileCard}`}>
                 <div className={styles.avatarWrap}>
-                  <img src="https://ui-avatars.com/api/?name=King&background=040817&color=fff&size=200" alt="King" className={styles.avatarImg} />
+                  <img src={avatarSrc} alt={displayName} className={styles.avatarImg} />
                   <button className={styles.cameraBtn} aria-label="Change photo">
                     <Icons.Camera />
                   </button>
                 </div>
-                <h2 className={styles.profileName}>King</h2>
-                <p className={styles.profileEmail}>thefuninstitute1@gmail.com</p>
+                <h2 className={styles.profileName}>{displayName}</h2>
+                <p className={styles.profileEmail}>{profileEmail || '—'}</p>
+                {studyGoal && (
+                  <div className={styles.goalBadge}>
+                    Goal: {studyGoal}
+                  </div>
+                )}
 
                 <div className={styles.profileActions}>
-                  <button className={styles.actionBtn}>
+                  <Link href="/profile/edit" className={styles.actionBtn}>
                     <Icons.Edit /> Edit Profile
-                  </button>
+                  </Link>
                   <button className={`${styles.actionBtn} ${styles.primaryBtn}`}>
                     Become a Teacher
                   </button>
@@ -261,11 +369,38 @@ export default function ProfilePage() {
               </div>
 
               <div className={styles.tabContent}>
-                <div className={styles.emptyStateIcon}>
-                  <Icons.FileText />
-                </div>
-                <h3 className={styles.emptyStateTitle}>No posts yet</h3>
-                <p className={styles.emptyStateSubtitle}>Share your first academic insight or listing</p>
+                {activeTab === 'Saved' ? (
+                  loadingSaved ? (
+                    <p>Loading saved items...</p>
+                  ) : savedItems.length > 0 ? (
+                    <div className={styles.savedList}>
+                      {savedItems.map(item => (
+                        <div key={item.id} className={styles.savedItem}>
+                          <div className={styles.savedInfo}>
+                            <h4 className={styles.savedTitle}>{item.title}</h4>
+                            <span className={styles.savedMeta}>{item.type} • {item.date}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <div className={styles.emptyStateIcon}>
+                        <Icons.FileText />
+                      </div>
+                      <h3 className={styles.emptyStateTitle}>No saved items yet</h3>
+                      <p className={styles.emptyStateSubtitle}>Bookmark interesting posts to see them here</p>
+                    </>
+                  )
+                ) : (
+                  <>
+                    <div className={styles.emptyStateIcon}>
+                      <Icons.FileText />
+                    </div>
+                    <h3 className={styles.emptyStateTitle}>No {activeTab.toLowerCase()} yet</h3>
+                    <p className={styles.emptyStateSubtitle}>Share your first academic insight or listing</p>
+                  </>
+                )}
               </div>
             </div>
 

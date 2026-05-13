@@ -264,6 +264,17 @@
 .profileEmail {
   color: #94a3b8;
 
+  margin-bottom: 12px;
+}
+
+.goalBadge {
+  background: rgba(147, 197, 253, 0.1);
+  color: #93c5fd;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(147, 197, 253, 0.2);
   margin-bottom: 28px;
 }
 
@@ -307,6 +318,8 @@
   cursor: pointer;
 
   transition: 0.25s ease;
+
+  text-decoration: none;
 }
 
 .actionBtn:hover {
@@ -365,6 +378,52 @@
   justify-content: center;
 
   transition: 0.25s ease;
+}
+
+.tabContent {
+  padding: 40px 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+.savedList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.savedItem {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.25s ease;
+  text-align: left;
+}
+
+.savedItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(5px);
+}
+
+.savedTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.savedMeta {
+  color: #94a3b8;
+  font-size: 0.85rem;
 }
 
 .statBox:hover {

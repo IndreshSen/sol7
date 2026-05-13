@@ -3,42 +3,47 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { onAuthStateChanged } from 'firebase/auth';
 import styles from './Header.module.css';
 import PlayStoreIcon from './PlayStoreIcon';
+import {
+  readLoggedInFromStorage,
+  computeHeaderProfile,
+} from '@/lib/authBroadcast';
+import { auth } from '@/lib/firebase';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [profile, setProfile] = useState({
+    displayName: 'Profile',
+    avatarSrc: '',
+  });
 
   useEffect(() => {
-    const syncLoginState = () => {
-      if (typeof window === 'undefined') {
-        return;
-      }
-
-      const keys = ['userId', 'user_id', 'uid', 'id'];
-      const hasDirectId = keys.some((key) => {
-        const value = localStorage.getItem(key);
-        return Boolean(value && value.trim());
-      });
-
-      let hasUserObjectId = false;
-      try {
-        const userRaw = localStorage.getItem('user');
-        if (userRaw) {
-          const user = JSON.parse(userRaw);
-          hasUserObjectId = Boolean(user?.id || user?.userId || user?.user_id);
-        }
-      } catch {
-        hasUserObjectId = false;
-      }
-
-      setIsLoggedIn(hasDirectId || hasUserObjectId);
+    const syncAll = () => {
+      setIsLoggedIn(readLoggedInFromStorage());
+      setProfile(computeHeaderProfile(auth?.currentUser ?? null));
     };
 
-    syncLoginState();
-    window.addEventListener('storage', syncLoginState);
-    return () => window.removeEventListener('storage', syncLoginState);
+    syncAll();
+
+    const unsubAuth =
+      auth &&
+      onAuthStateChanged(auth, (user) => {
+        setIsLoggedIn(readLoggedInFromStorage());
+        setProfile(computeHeaderProfile(user));
+      });
+
+    window.addEventListener('storage', syncAll);
+    window.addEventListener('sol7-auth-change', syncAll);
+    window.addEventListener('focus', syncAll);
+    return () => {
+      unsubAuth?.();
+      window.removeEventListener('storage', syncAll);
+      window.removeEventListener('sol7-auth-change', syncAll);
+      window.removeEventListener('focus', syncAll);
+    };
   }, []);
 
   return (
@@ -76,11 +81,30 @@ export default function Header() {
             <PlayStoreIcon width={18} height={18} /> Get App
           </a>
           <Link
-            href={isLoggedIn ? "/profile" : "/login"}
-            className={styles.loginbtn}
+            href={isLoggedIn ? '/profile' : '/login'}
+            className={isLoggedIn ? styles.profileChip : styles.loginbtn}
             onClick={() => setMenuOpen(false)}
+            title={isLoggedIn ? profile.displayName : 'Sign in'}
           >
-            {isLoggedIn ? 'Profile' : 'Login'}
+            {isLoggedIn ? (
+              <>
+                <span className={styles.profileAvatarWrap}>
+                  <img
+                    src={
+                      profile.avatarSrc ||
+                      `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.displayName)}&background=3A86FF&color=fff&size=64`
+                    }
+                    alt=""
+                    className={styles.profileAvatar}
+                    width={32}
+                    height={32}
+                  />
+                </span>
+                <span className={styles.profileName}>{profile.displayName}</span>
+              </>
+            ) : (
+              'Login'
+            )}
           </Link>
 
           <button className={styles.hamburger} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle Menu">

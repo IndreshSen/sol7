@@ -1,11 +1,30 @@
-const BACKEND_BASE_URL = process.env.BACKEND_BASE_URL || 'http://192.168.29.45:5000';
+const BACKEND_BASE_URL = process.env.BACKEND_BASE_URL || 'http://127.0.0.1:5000';
 
-const OTP_PATHS = ['/api/send-otp', '/send-otp'];
+const OTP_PATHS = [
+  '/api/send-otp',
+  '/api/signup/send-otp',
+  '/send-otp',
+  '/auth/send-otp',
+  '/signup/send-otp',
+];
+
+async function readUpstreamJson(response) {
+  const text = await response.text();
+  if (!text?.trim()) {
+    return {};
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { message: text.slice(0, 200) };
+  }
+}
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const name = (body?.name || '').trim();
+    const name =
+      (body?.name || body?.fullName || body?.full_name || '').trim();
     const email = (body?.email || '').trim();
     const password = body?.password || '';
 
@@ -16,20 +35,23 @@ export async function POST(request) {
       );
     }
 
+    const upstreamBody = {
+      name,
+      fullName: name,
+      full_name: name,
+      email,
+      password,
+    };
+
     for (const path of OTP_PATHS) {
       try {
         const upstreamResponse = await fetch(`${BACKEND_BASE_URL}${path}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, password }),
+          body: JSON.stringify(upstreamBody),
         });
 
-        let upstreamData = {};
-        try {
-          upstreamData = await upstreamResponse.json();
-        } catch {
-          upstreamData = {};
-        }
+        const upstreamData = await readUpstreamJson(upstreamResponse);
 
         if (upstreamResponse.ok) {
           return Response.json(
@@ -41,16 +63,20 @@ export async function POST(request) {
           );
         }
 
-        if (upstreamResponse.status !== 404) {
-          return Response.json(
-            {
-              message:
-                upstreamData?.message || 'Backend rejected OTP request.',
-              data: upstreamData,
-            },
-            { status: upstreamResponse.status }
-          );
+        if (upstreamResponse.status === 404 || upstreamResponse.status === 405) {
+          continue;
         }
+
+        return Response.json(
+          {
+            message:
+              upstreamData?.message ||
+              upstreamData?.error ||
+              'Backend rejected OTP request.',
+            data: upstreamData,
+          },
+          { status: upstreamResponse.status }
+        );
       } catch {
         // Try next fallback path.
       }
