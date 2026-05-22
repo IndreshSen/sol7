@@ -1,5 +1,5 @@
 .footer {
-  background: var(--bg-dark);
+  background: rgba(10, 31, 68, 0.88);
   color: var(--text-white);
   padding: 64px 0 0;
 }

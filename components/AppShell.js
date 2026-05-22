@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 export default function AppShell({ children }) {
   const pathname = usePathname();
   
-  // Hide global Header/Footer for the profile dashboard
+  // Hide global Header/Footer for profile app areas.
   if (pathname === '/profile' || pathname.startsWith('/profile/')) {
     return <>{children}</>;
   }

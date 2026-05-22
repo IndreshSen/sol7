@@ -107,7 +107,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (readLoggedInFromStorage()) {
-      router.replace('/profile');
+      router.replace('/dashboard');
     }
   }, [router]);
 
@@ -224,7 +224,7 @@ export default function LoginPage() {
       }
       broadcastAuthChange();
       setGoogleLoading(false);
-      router.push('/');
+      router.push('/dashboard');
       router.refresh();
     } catch (err) {
       if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/cancelled-popup-request') {
@@ -408,7 +408,7 @@ export default function LoginPage() {
               : '/Onboarding'
           );
         } else {
-          router.push('/');
+          router.push('/dashboard');
         }
       }
     } catch (submitError) {
