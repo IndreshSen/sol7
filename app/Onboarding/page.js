@@ -4,7 +4,7 @@ import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import styles from './page.module.css';
 
-function ExamSelectionForm() {
+function OnboardingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -193,21 +193,10 @@ function ExamSelectionForm() {
   );
 }
 
-export default function ExamSelectionPage() {
+export default function Page() {
   return (
-    <Suspense fallback={
-      <section className={styles.wrapper}>
-        <div className={styles.card}>
-          <div className={styles.iconCircle}>
-            <div className={styles.iconInner}>
-              <div className={styles.iconDot}></div>
-            </div>
-          </div>
-          <h1 className={styles.title}>Loading...</h1>
-        </div>
-      </section>
-    }>
-      <ExamSelectionForm />
+    <Suspense fallback={<div>Loading...</div>}>
+      <OnboardingContent />
     </Suspense>
   );
 }
