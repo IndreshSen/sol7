@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
 
 export function proxy(request) {
-  return NextResponse.redirect(new URL('/BattleLobby', request.url));
+  const url = request.nextUrl.clone();
+  if (url.pathname === '/Battlelobby' || url.pathname === '/battlelobby') {
+    url.pathname = '/BattleLobby';
+    return NextResponse.redirect(url);
+  }
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: '/Battlelobby',
+  matcher: ['/Battlelobby', '/battlelobby'],
 };
