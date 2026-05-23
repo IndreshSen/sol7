@@ -9,6 +9,7 @@ import { broadcastAuthChange, clearAuthCookies } from '@/lib/authBroadcast';
 import styles from './page.module.css';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { getStoredUserId } from '@/lib/userApi';
 
 
 // SVG Icons as components for cleaner markup
