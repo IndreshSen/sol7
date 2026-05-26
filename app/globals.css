@@ -334,3 +334,157 @@ h4 { font-size: 1.25rem; }
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* ================= RESPONSIVE SIDEBAR & BOTTOM NAV ================= */
+
+.sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.sidebar-footer-btn {
+  height: 48px;
+  border: none;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.938rem;
+  font-weight: 500;
+  width: 100%;
+}
+
+.sidebar-footer-btn:hover {
+  background: rgba(0, 212, 255, 0.1);
+  color: #fff;
+}
+
+/* Tablet view: 768px to 1100px */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .sidebar {
+    width: 80px !important;
+    padding: 24px 10px !important;
+    align-items: center !important;
+  }
+  
+  .sidebar .logo {
+    font-size: 20px !important;
+    letter-spacing: -1px !important;
+    margin-bottom: 20px !important;
+    text-align: center;
+  }
+
+  .sidebar .menu-item span,
+  .sidebar .upgrade-btn span,
+  .sidebar .sidebar-footer-btn span,
+  .sidebar span {
+    display: none !important;
+  }
+
+  .sidebar .menu-item,
+  .sidebar .sidebar-footer-btn {
+    width: 50px !important;
+    height: 50px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+  }
+
+  .sidebar .upgrade-btn {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 12px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .sidebar .upgrade-btn::after {
+    content: 'PRO';
+    font-size: 11px;
+    font-weight: 800;
+  }
+}
+
+/* Mobile view: under 768px */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none !important;
+  }
+
+  /* Make room for bottom nav and adjust container */
+  .dashboard,
+  .quiz-dashboard {
+    padding-bottom: 80px !important;
+    display: block !important; /* Stack vertically instead of flex row */
+    overflow-x: hidden;
+  }
+
+  .main,
+  .main-content {
+    padding: 16px !important;
+    width: 100% !important;
+  }
+
+  /* Bottom nav styling */
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    background: rgba(10, 31, 68, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex !important;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 9999;
+    padding: 0 10px;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .mobile-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 9px;
+    font-weight: 600;
+    flex: 1;
+    padding: 4px 0;
+  }
+
+  .mobile-bottom-nav-item.active {
+    color: var(--primary) !important;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  }
+
+  .mobile-bottom-nav-item svg {
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-bottom-nav-item.active svg {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+/* Base style for bottom nav (hidden by default on desktop/tablet) */
+.mobile-bottom-nav {
+  display: none;
+}

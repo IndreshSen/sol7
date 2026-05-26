@@ -252,7 +252,7 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-      <DashboardSidebar />
+      <DashboardSidebar active="dashboard" />
 
       <main className="main">
         <div className="topbar glass">

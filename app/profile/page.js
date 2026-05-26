@@ -10,6 +10,8 @@ import styles from './page.module.css';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { getStoredUserId } from '@/lib/userApi';
+import DashboardSidebar from '@/components/DashboardSidebar';
+import '../dashboard/Dashboard.css';
 
 
 // SVG Icons as components for cleaner markup
@@ -233,57 +235,12 @@ export default function ProfilePage() {
 
   return (
     <>
-      <Header />
-      <div className={styles.layout}>
-        {/* SIDEBAR */}
-        <aside className={styles.sidebar}>
-
-          <div className={styles.sidebarBottom}>
-            {/* <div className={styles.userMini}> */}
-            {/* <img src="https://ui-avatars.com/api/?name=Alex&background=101827&color=fff" alt="Alex" className={styles.userMiniAvatar} /> */}
-            {/* <div className={styles.userMiniInfo}>
-                <span className={styles.userMiniName}>Alex</span>
-                <span className={styles.userMiniStatus}>Verified Student</span>
-              </div> */}
-            {/* </div> */}
-
-            <Link href="/help-center" className={styles.navItem}>
-              <Icons.Help /> Help Center
-            </Link>
-            <button className={styles.navItem} onClick={handleLogout} style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer' }}>
-              <Icons.SignOut /> {logoutLoading ? 'Signing out...' : 'Sign Out'}
-            </button>
-          </div>
-        </aside >
-
-        {/* MAIN CONTENT */}
-        < main className={styles.mainContent} >
-          {/* TOP HEADER */}
-          {/* <header className={styles.topHeader}>
-          <h1 className={styles.headerTitle}>Student Profile</h1>
-          
-          <div className={styles.headerActions}>
-            <nav className={styles.headerLinks}>
-              <Link href="/marketplace" className={styles.headerLink}>Marketplace</Link>
-              <Link href="/textbooks" className={styles.headerLink}>Textbooks</Link>
-              <Link href="/services" className={styles.headerLink}>Services</Link>
-              <Link href="/community" className={styles.headerLink}>Community</Link>
-            </nav>
-            
-            <div className={styles.headerIcons}>
-              <button className={styles.iconBtn} aria-label="Notifications">
-                <Icons.Bell />
-              </button>
-              <button className={styles.iconBtn} aria-label="Cart">
-                <Icons.Cart />
-              </button>
-              <button className={styles.listItemBtn}>
-                List Item
-              </button>
-            </div>
-          </div>
-        </header> */}
-
+      <div className="dashboard">
+        <DashboardSidebar active="profile" />
+        <main className="main" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: 0 }}>
+          <Header />
+          <div className={styles.layout} style={{ minHeight: 'auto', background: 'transparent' }}>
+            <main className={styles.mainContent}>
           {/* DASHBOARD AREA */}
           <div className={styles.dashboardArea}>
 
@@ -409,6 +366,8 @@ export default function ProfilePage() {
 
         </main >
       </div >
+      </main>
+      </div>
       <Footer />
     </>
   );

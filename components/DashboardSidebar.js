@@ -1,6 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { clearAuthCookies, broadcastAuthChange } from "@/lib/authBroadcast";
 
 const Icon = ({ children, size = 18 }) => (
   <svg
@@ -16,6 +19,15 @@ const Icon = ({ children, size = 18 }) => (
   >
     {children}
   </svg>
+);
+
+const LayoutDashboard = ({ size }) => (
+  <Icon size={size}>
+    <rect width="7" height="9" x="3" y="3" rx="1" />
+    <rect width="7" height="5" x="14" y="3" rx="1" />
+    <rect width="7" height="9" x="14" y="12" rx="1" />
+    <rect width="7" height="5" x="3" y="16" rx="1" />
+  </Icon>
 );
 
 const Swords = ({ size }) => (
@@ -37,15 +49,6 @@ const Gamepad2 = ({ size }) => (
     <line x1="15" x2="15.01" y1="12" y2="12" />
     <line x1="18" x2="18.01" y1="10" y2="10" />
     <path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.5 5A4 4 0 0 0 6.18 18h.32l1.8-2h7.4l1.8 2h.32a4 4 0 0 0 3.98-4.41l-.5-5A4 4 0 0 0 17.32 5Z" />
-  </Icon>
-);
-
-const Users = ({ size }) => (
-  <Icon size={size}>
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
   </Icon>
 );
 
@@ -87,49 +90,168 @@ const Clapperboard = ({ size }) => (
   </Icon>
 );
 
+const SignOutIcon = ({ size }) => (
+  <Icon size={size}>
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+    <polyline points="16 17 21 12 16 7" />
+    <line x1="21" y1="12" x2="9" y2="12" />
+  </Icon>
+);
+
 export default function DashboardSidebar({ active = "solwar" }) {
   const router = useRouter();
 
+  const handleLogout = async () => {
+    try {
+      if (auth) {
+        await signOut(auth).catch(() => { });
+      }
+      const keysToRemove = ["user", "userId", "user_id", "id", "uid", "token"];
+      keysToRemove.forEach((key) => localStorage.removeItem(key));
+      clearAuthCookies();
+      broadcastAuthChange();
+      router.push("/login");
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  };
+
   return (
-    <aside className="sidebar">
-      <div className="sidebar-menu">
+    <>
+      {/* Desktop & Tablet Sidebar */}
+      <aside className="sidebar">
+        <div className="sidebar-menu">
+          <button
+            className={`menu-item ${active === "dashboard" ? "active" : ""}`}
+            type="button"
+            onClick={() => router.push("/dashboard")}
+          >
+            <LayoutDashboard size={18} />
+            <span>Dashboard</span>
+          </button>
+
+          <button
+            className={`menu-item ${active === "solwar" ? "active" : ""}`}
+            type="button"
+            onClick={() => router.push("/BattleLobby")}
+          >
+            <Swords size={18} />
+            <span>Sol War</span>
+          </button>
+
+          <button className="menu-item" type="button">
+            <Gamepad2 size={18} />
+            <span>Battleground</span>
+          </button>
+
+          <button
+            className={`menu-item ${active === "quiz" ? "active" : ""}`}
+            type="button"
+            onClick={() => router.push("/quiz")}
+          >
+            <ClipboardList size={18} />
+            <span>Quiz</span>
+          </button>
+
+          <button className="menu-item" type="button">
+            <HelpCircle size={18} />
+            <span>Doubt</span>
+          </button>
+
+          <button className="menu-item" type="button">
+            <FileText size={18} />
+            <span>Test Series</span>
+          </button>
+
+          <button
+            className={`menu-item ${active === "reel" ? "active" : ""}`}
+            type="button"
+            onClick={() => router.push("/reel")}
+          >
+            <Clapperboard size={18} />
+            <span>Reels</span>
+          </button>
+        </div>
+
+        <div className="sidebar-footer">
+          <button className="upgrade-btn" type="button">
+            <span>Upgrade to Pro</span>
+          </button>
+
+          <button
+            className="sidebar-footer-btn"
+            onClick={() => router.push("/help-center")}
+            type="button"
+          >
+            <HelpCircle size={18} />
+            <span>Help Center</span>
+          </button>
+
+          <button
+            className="sidebar-footer-btn"
+            onClick={handleLogout}
+            type="button"
+          >
+            <SignOutIcon size={18} />
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="mobile-bottom-nav">
         <button
-          className={`menu-item ${active === "solwar" ? "active" : ""}`}
+          className={`mobile-bottom-nav-item ${active === "dashboard" ? "active" : ""}`}
+          onClick={() => router.push("/dashboard")}
           type="button"
+        >
+          <LayoutDashboard size={18} />
+          <span>Home</span>
+        </button>
+
+        <button
+          className={`mobile-bottom-nav-item ${active === "solwar" ? "active" : ""}`}
           onClick={() => router.push("/BattleLobby")}
+          type="button"
         >
           <Swords size={18} />
           <span>Sol War</span>
         </button>
-        <button className="menu-item" type="button">
-          <Gamepad2 size={18} />
-          <span>Battleground</span>
-        </button>
-        <button className="menu-item" type="button">
-          <Users size={18} />
-          <span>Community</span>
-        </button>
-        <button className="menu-item" type="button">
+
+        <button
+          className={`mobile-bottom-nav-item ${active === "quiz" ? "active" : ""}`}
+          onClick={() => router.push("/quiz")}
+          type="button"
+        >
           <ClipboardList size={18} />
           <span>Quiz</span>
         </button>
-        <button className="menu-item" type="button">
+
+        <button
+          className={`mobile-bottom-nav-item ${active === "doubt" ? "active" : ""}`}
+          type="button"
+        >
           <HelpCircle size={18} />
           <span>Doubt</span>
         </button>
-        <button className="menu-item" type="button">
+
+        <button
+          className={`mobile-bottom-nav-item ${active === "tests" ? "active" : ""}`}
+          type="button"
+        >
           <FileText size={18} />
-          <span>Test Series</span>
+          <span>Tests</span>
         </button>
-        <button className="menu-item" type="button">
+
+        <button
+          className={`mobile-bottom-nav-item ${active === "reel" ? "active" : ""}`}
+          onClick={() => router.push("/reel")}
+          type="button"
+        >
           <Clapperboard size={18} />
           <span>Reels</span>
         </button>
-      </div>
-
-      <button className="upgrade-btn" type="button">
-        Upgrade to Pro
-      </button>
-    </aside>
+      </nav>
+    </>
   );
 }

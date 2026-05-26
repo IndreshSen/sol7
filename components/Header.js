@@ -3,16 +3,29 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { onAuthStateChanged } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
 import styles from './Header.module.css';
 import PlayStoreIcon from './PlayStoreIcon';
 import {
   readLoggedInFromStorage,
   computeHeaderProfile,
+  clearAuthCookies,
+  broadcastAuthChange,
 } from '@/lib/authBroadcast';
 import { auth } from '@/lib/firebase';
 
+const getInitials = (name) => {
+  if (!name) return "";
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return parts[0].slice(0, 2).toUpperCase();
+};
+
 export default function Header() {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [profile, setProfile] = useState({
@@ -46,6 +59,21 @@ export default function Header() {
     };
   }, []);
 
+  const handleLogout = async () => {
+    try {
+      if (auth) {
+        await signOut(auth).catch(() => {});
+      }
+      const keysToRemove = ["user", "userId", "user_id", "id", "uid", "token"];
+      keysToRemove.forEach((key) => localStorage.removeItem(key));
+      clearAuthCookies();
+      broadcastAuthChange();
+      router.push("/login");
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  };
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -68,7 +96,6 @@ export default function Header() {
           <Link href="/community" className={styles.navLink} onClick={() => setMenuOpen(false)}>Community</Link>
           <Link href="/teachers" className={styles.navLink} onClick={() => setMenuOpen(false)}>Teachers</Link>
           <Link href="/about" className={styles.navLink} onClick={() => setMenuOpen(false)}>About Us</Link>
-         
         </nav>
 
         <div className={styles.actions}>
@@ -82,26 +109,26 @@ export default function Header() {
           </a>
           <Link
             href={isLoggedIn ? '/profile' : '/login'}
-            className={isLoggedIn ? styles.profileChip : styles.loginbtn}
+            className={isLoggedIn ? styles.profileAvatarButton : styles.loginbtn}
             onClick={() => setMenuOpen(false)}
             title={isLoggedIn ? profile.displayName : 'Sign in'}
           >
             {isLoggedIn ? (
-              <>
+              profile.avatarSrc && !profile.avatarSrc.includes('ui-avatars.com') ? (
                 <span className={styles.profileAvatarWrap}>
                   <img
-                    src={
-                      profile.avatarSrc ||
-                      `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.displayName)}&background=3A86FF&color=fff&size=64`
-                    }
+                    src={profile.avatarSrc}
                     alt=""
                     className={styles.profileAvatar}
-                    width={32}
-                    height={32}
+                    width={40}
+                    height={40}
                   />
                 </span>
-                <span className={styles.profileName}>{profile.displayName}</span>
-              </>
+              ) : (
+                <span className={styles.profileInitialsCircle}>
+                  {getInitials(profile.displayName)}
+                </span>
+              )
             ) : (
               'Login'
             )}

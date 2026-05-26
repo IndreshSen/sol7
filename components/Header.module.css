@@ -38,19 +38,28 @@
   gap: 32px;
 }
 
-.navLink {
+.navLink,
+.navLinkButton {
   font-size: 0.938rem;
   font-weight: 500;
   color: var(--text-secondary);
   transition: color 0.2s ease;
   position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
 }
 
-.navLink:hover {
+.navLink:hover,
+.navLinkButton:hover {
   color: var(--primary);
 }
 
-.navLink::after {
+.navLink::after,
+.navLinkButton::after {
   content: '';
   position: absolute;
   bottom: -4px;
@@ -62,7 +71,8 @@
   border-radius: 2px;
 }
 
-.navLink:hover::after {
+.navLink:hover::after,
+.navLinkButton:hover::after {
   width: 100%;
 }
 
@@ -128,51 +138,64 @@ display: inline-flex;
    color: #000;
 }
 
-/* Google-style signed-in chip: avatar + name */
-.profileChip {
+/* Google-style signed-in chip: circular avatar button */
+.profileAvatarButton {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 6px;
-  max-width: min(220px, 42vw);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: #ffffff;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+  overflow: hidden;
   text-decoration: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.profileChip:hover {
+.profileAvatarButton:hover {
   background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  transform: scale(1.04);
 }
 
 .profileAvatarWrap {
   flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .profileAvatar {
-  width: 32px;
-  height: 32px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.profileName {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
+.profileInitialsCircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c3aed 0%, #3a86ff 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
+
 @media (max-width: 768px) {
   .nav {
     position: fixed;
@@ -218,20 +241,23 @@ display: inline-flex;
     height: 56px;
   }
   .loginbtn{
-padding: 8px 16px;
+    padding: 8px 16px;
     font-size: 0.813rem;
   }
 
-  .profileChip {
-    padding: 5px 10px 5px 5px;
-    gap: 8px;
-    max-width: min(180px, 55vw);
-    font-size: 0.813rem;
+  .profileAvatarButton {
+    width: 34px;
+    height: 34px;
   }
 
   .profileAvatarWrap,
-  .profileAvatar {
-    width: 28px;
-    height: 28px;
+  .profileAvatar,
+  .profileInitialsCircle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .profileInitialsCircle {
+    font-size: 0.75rem;
   }
 }

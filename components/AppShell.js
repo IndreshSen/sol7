@@ -8,7 +8,12 @@ export default function AppShell({ children }) {
   const pathname = usePathname();
   
   // Hide global Header/Footer for profile app areas.
-  if (pathname === '/profile' || pathname.startsWith('/profile/')) {
+  const hideRoutes = ['/profile'];
+  const shouldHide = hideRoutes.some(
+    (route) => pathname === route || pathname.startsWith(route + '/')
+  );
+
+  if (shouldHide) {
     return <>{children}</>;
   }
 
