@@ -7,11 +7,10 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { broadcastAuthChange, clearAuthCookies } from '@/lib/authBroadcast';
 import styles from './page.module.css';
-import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import { getStoredUserId } from '@/lib/userApi';
 import DashboardSidebar from '@/components/DashboardSidebar';
-import '../dashboard/Dashboard.css';
 
 
 // SVG Icons as components for cleaner markup
@@ -235,12 +234,12 @@ export default function ProfilePage() {
 
   return (
     <>
-      <div className="dashboard">
+      <Header />
+      <div className={styles.profileDashboard}>
         <DashboardSidebar active="profile" />
-        <main className="main" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: 0 }}>
-          <Header />
-          <div className={styles.layout} style={{ minHeight: 'auto', background: 'transparent' }}>
-            <main className={styles.mainContent}>
+        <main className={styles.profileMain}>
+          <div className={styles.layout}>
+            <div className={styles.mainContent}>
           {/* DASHBOARD AREA */}
           <div className={styles.dashboardArea}>
 
@@ -364,10 +363,33 @@ export default function ProfilePage() {
 
           </div>
 
-        </main >
-      </div >
-      </main>
+            </div>
+          </div>
+        </main>
       </div>
+      <section className={styles.mobileProfileActions} aria-label="Profile actions">
+        <button className={`${styles.mobileActionBtn} ${styles.mobileUpgradeBtn}`} type="button">
+          <Icons.Coin />
+          <span>Upgrade to Pro</span>
+        </button>
+        <button
+          className={styles.mobileActionBtn}
+          type="button"
+          onClick={() => router.push('/help-center')}
+        >
+          <Icons.Help />
+          <span>Help Center</span>
+        </button>
+        <button
+          className={`${styles.mobileActionBtn} ${styles.mobileSignOutBtn}`}
+          type="button"
+          onClick={handleLogout}
+          disabled={logoutLoading}
+        >
+          <Icons.SignOut />
+          <span>{logoutLoading ? 'Signing Out...' : 'Sign Out'}</span>
+        </button>
+      </section>
       <Footer />
     </>
   );

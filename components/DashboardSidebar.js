@@ -1,9 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { clearAuthCookies, broadcastAuthChange } from "@/lib/authBroadcast";
+import styles from "./DashboardSidebar.module.css";
 
 const Icon = ({ children, size = 18 }) => (
   <svg
@@ -98,8 +99,21 @@ const SignOutIcon = ({ size }) => (
   </Icon>
 );
 
-export default function DashboardSidebar({ active = "solwar" }) {
+const getActiveFromPathname = (pathname) => {
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) return "dashboard";
+  if (pathname === "/BattleLobby" || pathname.startsWith("/BattleLobby/")) return "solwar";
+  if (pathname === "/Battleground" || pathname.startsWith("/Battleground/")) return "battleground";
+  if (pathname === "/quiz" || pathname.startsWith("/quiz/")) return "quiz";
+  if (pathname === "/doubt" || pathname.startsWith("/doubt/")) return "doubt";
+  if (pathname === "/testseries" || pathname.startsWith("/testseries/")) return "testseries";
+  if (pathname === "/reel" || pathname.startsWith("/reel/")) return "reel";
+  return "";
+};
+
+export default function DashboardSidebar({ active }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const currentActive = active ?? getActiveFromPathname(pathname);
 
   const handleLogout = async () => {
     try {
@@ -119,10 +133,10 @@ export default function DashboardSidebar({ active = "solwar" }) {
   return (
     <>
       {/* Desktop & Tablet Sidebar */}
-      <aside className="sidebar">
-        <div className="sidebar-menu">
+      <aside className={styles.sidebar}>
+        <div className={styles.sidebarMenu}>
           <button
-            className={`menu-item ${active === "dashboard" ? "active" : ""}`}
+            className={`${styles.menuItem} ${currentActive === "dashboard" ? styles.active : ""}`}
             type="button"
             onClick={() => router.push("/dashboard")}
           >
@@ -131,7 +145,7 @@ export default function DashboardSidebar({ active = "solwar" }) {
           </button>
 
           <button
-            className={`menu-item ${active === "solwar" ? "active" : ""}`}
+            className={`${styles.menuItem} ${currentActive === "solwar" ? styles.active : ""}`}
             type="button"
             onClick={() => router.push("/BattleLobby")}
           >
@@ -139,13 +153,17 @@ export default function DashboardSidebar({ active = "solwar" }) {
             <span>Sol War</span>
           </button>
 
-          <button className="menu-item" type="button">
+          <button
+            className={`${styles.menuItem} ${currentActive === "battleground" ? styles.active : ""}`}
+            type="button"
+            onClick={() => router.push("/Battleground")}
+          >
             <Gamepad2 size={18} />
             <span>Battleground</span>
           </button>
 
           <button
-            className={`menu-item ${active === "quiz" ? "active" : ""}`}
+            className={`${styles.menuItem} ${currentActive === "quiz" ? styles.active : ""}`}
             type="button"
             onClick={() => router.push("/quiz")}
           >
@@ -153,18 +171,26 @@ export default function DashboardSidebar({ active = "solwar" }) {
             <span>Quiz</span>
           </button>
 
-          <button className="menu-item" type="button">
+          <button
+            className={`${styles.menuItem} ${currentActive === "doubt" ? styles.active : ""}`}
+            type="button"
+            onClick={() => router.push("/doubt")}
+          >
             <HelpCircle size={18} />
             <span>Doubt</span>
           </button>
 
-          <button className="menu-item" type="button">
+          <button
+            className={`${styles.menuItem} ${currentActive === "testseries" ? styles.active : ""}`}
+            type="button"
+            onClick={() => router.push("/testseries")}
+          >
             <FileText size={18} />
             <span>Test Series</span>
           </button>
 
           <button
-            className={`menu-item ${active === "reel" ? "active" : ""}`}
+            className={`${styles.menuItem} ${currentActive === "reel" ? styles.active : ""}`}
             type="button"
             onClick={() => router.push("/reel")}
           >
@@ -173,13 +199,13 @@ export default function DashboardSidebar({ active = "solwar" }) {
           </button>
         </div>
 
-        <div className="sidebar-footer">
-          <button className="upgrade-btn" type="button">
+        <div className={styles.sidebarFooter}>
+          <button className={styles.upgradeBtn} type="button">
             <span>Upgrade to Pro</span>
           </button>
 
           <button
-            className="sidebar-footer-btn"
+            className={styles.sidebarFooterBtn}
             onClick={() => router.push("/help-center")}
             type="button"
           >
@@ -188,7 +214,7 @@ export default function DashboardSidebar({ active = "solwar" }) {
           </button>
 
           <button
-            className="sidebar-footer-btn"
+            className={styles.sidebarFooterBtn}
             onClick={handleLogout}
             type="button"
           >
@@ -199,9 +225,9 @@ export default function DashboardSidebar({ active = "solwar" }) {
       </aside>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="mobile-bottom-nav">
+      <nav className={styles.mobileBottomNav}>
         <button
-          className={`mobile-bottom-nav-item ${active === "dashboard" ? "active" : ""}`}
+          className={`${styles.mobileBottomNavItem} ${currentActive === "dashboard" ? styles.active : ""}`}
           onClick={() => router.push("/dashboard")}
           type="button"
         >
@@ -210,7 +236,7 @@ export default function DashboardSidebar({ active = "solwar" }) {
         </button>
 
         <button
-          className={`mobile-bottom-nav-item ${active === "solwar" ? "active" : ""}`}
+          className={`${styles.mobileBottomNavItem} ${currentActive === "solwar" ? styles.active : ""}`}
           onClick={() => router.push("/BattleLobby")}
           type="button"
         >
@@ -219,7 +245,7 @@ export default function DashboardSidebar({ active = "solwar" }) {
         </button>
 
         <button
-          className={`mobile-bottom-nav-item ${active === "quiz" ? "active" : ""}`}
+          className={`${styles.mobileBottomNavItem} ${currentActive === "quiz" ? styles.active : ""}`}
           onClick={() => router.push("/quiz")}
           type="button"
         >
@@ -228,15 +254,17 @@ export default function DashboardSidebar({ active = "solwar" }) {
         </button>
 
         <button
-          className={`mobile-bottom-nav-item ${active === "doubt" ? "active" : ""}`}
+          className={`${styles.mobileBottomNavItem} ${currentActive === "battleground" ? styles.active : ""}`}
+          onClick={() => router.push("/Battleground")}
           type="button"
         >
-          <HelpCircle size={18} />
-          <span>Doubt</span>
+          <Gamepad2 size={18} />
+          <span>Battle</span>
         </button>
 
         <button
-          className={`mobile-bottom-nav-item ${active === "tests" ? "active" : ""}`}
+          className={`${styles.mobileBottomNavItem} ${currentActive === "testseries" ? styles.active : ""}`}
+          onClick={() => router.push("/testseries")}
           type="button"
         >
           <FileText size={18} />
@@ -244,7 +272,7 @@ export default function DashboardSidebar({ active = "solwar" }) {
         </button>
 
         <button
-          className={`mobile-bottom-nav-item ${active === "reel" ? "active" : ""}`}
+          className={`${styles.mobileBottomNavItem} ${currentActive === "reel" ? styles.active : ""}`}
           onClick={() => router.push("/reel")}
           type="button"
         >
