@@ -1,5 +1,6 @@
 import { fetchTeachers } from '@/lib/api';
 import TeacherCard from '@/components/TeacherCard';
+import SkeletonLoader from '@/components/SkeletonLoader/SkeletonLoader';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -33,7 +34,7 @@ export default async function TeachersPage() {
             ))
           ) : (
             <div className={styles.empty}>
-              <p>Teachers loading ho rahe hain...</p>
+              <SkeletonLoader count={6} variant="card" aria-label="Loading teachers" />
             </div>
           )}
         </div>

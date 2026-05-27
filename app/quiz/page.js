@@ -3,6 +3,7 @@
 import React from "react";
 import { useRouter } from "next/navigation";
 import DashboardSidebar from "@/components/DashboardSidebar";
+import SearchField from "@/components/SearchField/SearchField";
 import "../dashboard/Dashboard.css";
 import "./quiz.css";
 
@@ -21,9 +22,11 @@ export default function QuizPage() {
             <h1>Quiz Center</h1>
             <p className="subtitle">Deploy your knowledge in tactical academic simulations</p>
           </div>
-          <div className="search-box">
-            <input type="text" placeholder="Search mission database..." />
-          </div>
+          <SearchField
+            className="search-box"
+            icon={false}
+            placeholder="Search mission database..."
+          />
         </div>
 
         {/* HERO */}

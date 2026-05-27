@@ -6,6 +6,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { readLoggedInFromStorage, readStoredUserJson } from "@/lib/authBroadcast";
 import DashboardSidebar from "@/components/DashboardSidebar";
+import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import "./Dashboard.css";
 
 const Icon = ({ children, size = 18 }) => (
@@ -162,7 +163,7 @@ export default function Dashboard() {
 
     const unsubAuth = auth
       ? onAuthStateChanged(auth, (user) => syncDashboardAccess(user))
-      : () => {};
+      : () => { };
 
     const syncFromStorage = () => syncDashboardAccess();
     window.addEventListener("storage", syncFromStorage);
@@ -295,7 +296,11 @@ export default function Dashboard() {
                   : "Your dashboard is connected. Real activity will appear here as soon as your backend returns feed, teacher, and user stats."}
             </p>
             <div className="hero-buttons">
-              <button className="primary-btn" type="button">
+              <button
+                className="primary-btn"
+                type="button"
+                onClick={() => router.push("/doubt")}
+              >
                 Ask a Doubt
               </button>
               <button className="secondary-btn" type="button">
@@ -325,9 +330,11 @@ export default function Dashboard() {
                   </div>
                 ))
               ) : (
-                <div className="empty-state">
-                  {dashboardLoading ? "Loading teachers..." : "No teachers found yet."}
-                </div>
+                dashboardLoading ? (
+                  <SkeletonLoader count={2} variant="card" aria-label="Loading teachers" />
+                ) : (
+                  <div className="empty-state">No teachers found yet.</div>
+                )
               )}
             </div>
           </div>
@@ -346,9 +353,11 @@ export default function Dashboard() {
                   </div>
                 ))
               ) : (
-                <div className="empty-state">
-                  {dashboardLoading ? "Loading discussions..." : "No discussions found yet."}
-                </div>
+                dashboardLoading ? (
+                  <SkeletonLoader count={3} variant="list" aria-label="Loading discussions" />
+                ) : (
+                  <div className="empty-state">No discussions found yet.</div>
+                )
               )}
             </div>
 

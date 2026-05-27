@@ -1,52 +1,390 @@
-.page {
-  min-height: 80vh;
+.communityPage {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(circle at 50% 0%, rgba(58, 134, 255, 0.12) 0%, transparent 50%);
+  color: var(--text);
+  font-family: var(--font);
+  padding: 2rem 1rem;
 }
 
-.header {
-  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg) 100%);
-  padding: 64px 0 48px;
-}
-
-.headerInner {
+/* ── LAYOUT ── */
+.mainLayout {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 24px;
-}
-
-.title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: white;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  font-size: 1.063rem;
-  color: var(--text-secondary);
-}
-
-.content {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 32px 24px 64px;
-}
-
-.feedGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 2rem;
 }
 
-.empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 64px 24px;
+@media (min-width: 992px) {
+  .mainLayout {
+    grid-template-columns: 1fr 360px;
+  }
+}
+
+.feedSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── SHARED CARD STYLE ── */
+.createPost, 
+.postCard, 
+.sidebarCard {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* ── CREATE POST ── */
+.createPost {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-left: 3px solid var(--primary);
+}
+
+.createTop {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--border);
+  background-color: var(--bg);
+}
+
+.createTop textarea {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  resize: none;
+  height: 60px;
+  transition: all 0.2s ease;
+}
+
+.createTop textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.createBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-light);
+  padding-top: 1rem;
+}
+
+.postIcons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.postIcons span {
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.postIcons span:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.createBottom button {
+  background: var(--primary);
+  color: var(--text-white);
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(58, 134, 255, 0.3);
+}
+
+.createBottom button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(58, 134, 255, 0.4);
+}
+
+/* ── POST CARD ── */
+.postCard:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.postHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nameRow h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-white);
+}
+
+.level {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--accent-light);
+  color: var(--accent-strong);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 183, 3, 0.2);
+}
+
+.nameRow small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.more {
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.more:hover {
+  color: var(--text-white);
+}
+
+.postText {
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-secondary);
-  font-size: 1.063rem;
+  margin: 0 0 1.25rem 0;
 }
 
-@media (max-width: 768px) {
-  .feedGrid { grid-template-columns: 1fr; }
-  .title { font-size: 1.75rem; }
-  .header { padding: 48px 0 32px; }
+.tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.tags span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-50);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(58, 134, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tags span:hover {
+  background: var(--primary-light);
+  color: var(--text-white);
+}
+
+.postActions {
+  display: flex;
+  gap: 1.5rem;
+  border-top: 1px solid var(--border-light);
+  padding-top: 1rem;
+}
+
+.postActions span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+.postActions span:hover {
+  color: var(--text-white);
+}
+
+.postActions span:last-child {
+  margin-left: auto; /* Pushes bookmarks flag to the right side */
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebarCard h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem 0;
+  color: var(--text-white);
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 0.75rem;
+}
+
+/* Trending Items */
+.trendItem {
+  margin-bottom: 1.25rem;
+  cursor: pointer;
+}
+
+.trendItem:last-child {
+  margin-bottom: 0;
+}
+
+.trendItem p {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-strong);
+  margin: 0 0 0.25rem 0;
+}
+
+.trendItem h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.15rem 0;
+  color: var(--text-white);
+  transition: color 0.2s ease;
+}
+
+.trendItem:hover h4 {
+  color: var(--primary);
+}
+
+.trendItem span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Pilots List */
+.pilot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.pilot:last-child {
+  margin-bottom: 0;
+}
+
+.pilotInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pilotInfo img {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.pilotInfo h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-white);
+}
+
+.pilotInfo span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.followBtn {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.followBtn:hover {
+  background: var(--primary);
+  color: var(--text-white);
+  box-shadow: 0 4px 10px rgba(58, 134, 255, 0.25);
+}
+
+/* Additions for Interactive JS States */
+
+.createBottom button:disabled {
+  background: var(--border);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.postIcons button {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+
+.postIcons button:hover {
+  background: var(--primary-light);
+}
+
+.activeAction {
+  color: var(--accent-strong) !important;
+  font-weight: 600;
+}
+
+.following {
+  background: var(--accent-light) !important;
+  color: var(--accent-strong) !important;
+  border-color: var(--accent-strong) !important;
 }

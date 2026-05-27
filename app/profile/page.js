@@ -11,6 +11,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getStoredUserId } from '@/lib/userApi';
 import DashboardSidebar from '@/components/DashboardSidebar';
+import SkeletonLoader from '@/components/SkeletonLoader/SkeletonLoader';
 
 
 // SVG Icons as components for cleaner markup
@@ -328,7 +329,7 @@ export default function ProfilePage() {
               <div className={styles.tabContent}>
                 {activeTab === 'Saved' ? (
                   loadingSaved ? (
-                    <p>Loading saved items...</p>
+                    <SkeletonLoader count={3} variant="list" aria-label="Loading saved items" />
                   ) : savedItems.length > 0 ? (
                     <div className={styles.savedList}>
                       {savedItems.map(item => (

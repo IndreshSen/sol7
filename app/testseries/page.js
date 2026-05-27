@@ -1,8 +1,8 @@
 import "./testseries.css";
 import DashboardSidebar from "@/components/DashboardSidebar";
+import SearchField from "@/components/SearchField/SearchField";
 
 import {
-  Search,
   Calendar,
   BookOpen,
   Trophy,
@@ -30,14 +30,11 @@ export default function Marketplace() {
           </div>
 
           <div className="top-right">
-            <div className="search-box">
-              <Search size={16} />
-
-              <input
-                type="text"
-                placeholder="Search JEE/NEET test series..."
-              />
-            </div>
+            <SearchField
+              className="search-box"
+              iconSize={16}
+              placeholder="Search JEE/NEET test series..."
+            />
           </div>
         </header>
 
