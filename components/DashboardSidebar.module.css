@@ -1,12 +1,19 @@
-:global(.dashboard) {
+:global(.dashboard),
+:global(.marketplace),
+:global(.app) {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
 
 .sidebar {
   flex: 0 0 250px;
   width: 250px;
   min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
   background: rgba(10, 31, 68, 0.88);
   border-right: 1px solid rgba(0, 212, 255, 0.2);
   box-shadow: 18px 0 50px rgba(0, 0, 0, 0.32);
@@ -172,15 +179,21 @@
 
 @media (max-width: 768px) {
   :global(.dashboard),
-  :global(.quiz-dashboard) {
+  :global(.quiz-dashboard),
+  :global(.marketplace),
+  :global(.app) {
     display: block;
     overflow-x: hidden;
+    overflow-y: visible;
     padding-bottom: 80px;
   }
 
   :global(.main),
   :global(.main-content) {
+    min-width: 0;
     width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   .sidebar {

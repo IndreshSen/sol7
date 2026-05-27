@@ -1,35 +1,42 @@
 import "./testseries.css";
 import DashboardSidebar from "@/components/DashboardSidebar";
+
 import {
   Search,
-  Rocket,
-  ShoppingCart,
-  LayoutGrid,
-  LogOut,
-  FlaskConical,
   Calendar,
   BookOpen,
   Trophy,
   CheckCircle2,
-  Atom,
+  Rocket,
   Clock3,
+  Atom,
+  FlaskConical,
 } from "lucide-react";
 
 export default function Marketplace() {
   return (
     <div className="marketplace">
-      <DashboardSidebar  />
+      <DashboardSidebar />
 
-      {/* MAIN */}
       <main className="main">
         {/* TOPBAR */}
         <header className="topbar">
-          <h2>MODULES</h2>
+          <div>
+            <h2>TEST SERIES</h2>
+
+            <p className="top-subtitle">
+              India's #1 JEE & NEET Test Platform
+            </p>
+          </div>
 
           <div className="top-right">
             <div className="search-box">
               <Search size={16} />
-              <input type="text" placeholder="Find series..." />
+
+              <input
+                type="text"
+                placeholder="Search JEE/NEET test series..."
+              />
             </div>
           </div>
         </header>
@@ -37,18 +44,38 @@ export default function Marketplace() {
         {/* HERO */}
         <section className="hero">
           <div>
-            <h1>Module Marketplace</h1>
+            <h1 className="main-title">
+              Crack JEE & NEET with India's Best Test Series
+            </h1>
 
-            <p>
-              Acquire specialized test series to boost your tactical readiness.
+            <p className="subtitle">
+              Kota-level preparation with real exam pattern, AI analysis,
+              detailed solutions & AIR ranking system.
             </p>
+
+            <div className="hero-stats">
+              {/* <div>
+                <h3>25K+</h3>
+                <span>Students</span>
+              </div>
+
+              <div>
+                <h3>500+</h3>
+                <span>Mock Tests</span>
+              </div>
+
+              <div>
+                <h3>98%</h3>
+                <span>Success Rate</span>
+              </div> */}
+            </div>
           </div>
 
           <div className="tabs">
             <button className="active-tab">JEE</button>
             <button>NEET</button>
             <button>FOUNDATION</button>
-            <button>MY MODULES</button>
+            <button>MY COURSES</button>
           </div>
         </section>
 
@@ -57,9 +84,9 @@ export default function Marketplace() {
           <div className="section-title">
             <div className="line"></div>
 
-            <h3>JEE MAINS & ADVANCED</h3>
+            <h3>TOP JEE TEST SERIES</h3>
 
-            <span>PHYSICS, CHEM, MATH</span>
+            <span>Physics • Chemistry • Maths</span>
           </div>
 
           <div className="card-grid">
@@ -67,39 +94,49 @@ export default function Marketplace() {
             <div className="card">
               <div className="card-image">
                 <img
-                  src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=1200"
+                  src="https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=1200"
                   alt=""
                 />
 
                 <div className="badge">FULL SYLLABUS</div>
+
+                <div className="offer-tag">40% OFF</div>
               </div>
 
               <div className="card-body">
-                <h2>Warp-Speed JEE 2024</h2>
+                <h2>JEE Advanced Rank Booster</h2>
 
                 <p>
-                  Complete 30-test series covering high-yield patterns for JEE
-                  Mains Session 2.
+                  Latest JEE Advanced pattern based full syllabus test series
+                  with Kota faculty analysis.
                 </p>
 
                 <div className="meta">
                   <span>
                     <BookOpen size={14} />
-                    30 Tests
+                    120+ Tests
                   </span>
 
                   <span>
-                    <Calendar size={14} />1 Year Validity
+                    <Calendar size={14} />
+                    1 Year Access
                   </span>
+                </div>
+
+                <div className="student-count">
+                  25K+ Students Enrolled
                 </div>
 
                 <div className="bottom">
                   <div>
-                    <small>INVESTMENT</small>
-                    <h4>1,200 SOL</h4>
+                    <small>PRICE</small>
+
+                    <h4>₹2,999</h4>
                   </div>
 
-                  <button>UNLOCK</button>
+                  <button className="buy-btn">
+                    Buy Now
+                  </button>
                 </div>
               </div>
             </div>
@@ -108,35 +145,39 @@ export default function Marketplace() {
             <div className="card active-card">
               <div className="card-image">
                 <img
-                  src="https://images.unsplash.com/photo-1517976547714-720226b864c1?q=80&w=1200"
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200"
                   alt=""
                 />
 
-                <div className="badge yellow">ACTIVE</div>
+                <div className="badge yellow">BESTSELLER</div>
               </div>
 
               <div className="card-body">
-                <h2>Advanced Physics Prime</h2>
+                <h2>JEE Main Crash Series</h2>
 
                 <p>
-                  Deep-dive simulations for JEE Advanced level mechanics and
-                  electromagnetism.
+                  Full mock tests + chapter-wise practice with percentile
+                  prediction & AI report.
                 </p>
 
                 <div className="meta">
                   <span>
-                    <Atom size={14} />
-                    12/15 Completed
+                    <Trophy size={14} />
+                    AIR Ranking
                   </span>
 
                   <span>
                     <Clock3 size={14} />
-                    Ends in 45d
+                    Live Tests
                   </span>
                 </div>
 
+                <div className="student-count">
+                  18K+ Students Enrolled
+                </div>
+
                 <button className="full-btn">
-                  RESUME TACTICALS
+                  Start Learning
                 </button>
               </div>
             </div>
@@ -148,13 +189,11 @@ export default function Marketplace() {
               </div>
 
               <div className="card-body">
-                <div className="badge">CHAPTER-WISE</div>
-
-                <h2>Organic Bio-Synthesis</h2>
+                <h2>Organic Chemistry Mastery</h2>
 
                 <p>
-                  Targeted chemistry module for JEE Organic sections with 2500+
-                  Practice Nodes.
+                  Detailed reaction mechanisms, PYQs & high-level JEE Advanced
+                  problems.
                 </p>
 
                 <div className="meta">
@@ -165,17 +204,24 @@ export default function Marketplace() {
 
                   <span>
                     <Calendar size={14} />
-                    Life Validity
+                    Lifetime Access
                   </span>
+                </div>
+
+                <div className="student-count">
+                  12K+ Students Enrolled
                 </div>
 
                 <div className="bottom">
                   <div>
-                    <small>INVESTMENT</small>
-                    <h4>850 SOL</h4>
+                    <small>PRICE</small>
+
+                    <h4>₹1,499</h4>
                   </div>
 
-                  <button>UNLOCK</button>
+                  <button className="buy-btn">
+                    Enroll
+                  </button>
                 </div>
               </div>
             </div>
@@ -187,13 +233,13 @@ export default function Marketplace() {
           <div className="section-title green">
             <div className="line"></div>
 
-            <h3>NEET MEDICAL CORPS</h3>
+            <h3>TOP NEET TEST SERIES</h3>
 
-            <span>PHYSICS, CHEM, BIOLOGY</span>
+            <span>Physics • Chemistry • Biology</span>
           </div>
 
-          <div className="neet-grid">
-            {/* LEFT */}
+          <div className="card-grid">
+            {/* CARD */}
             <div className="card">
               <div className="card-image">
                 <img
@@ -202,75 +248,94 @@ export default function Marketplace() {
                 />
 
                 <div className="badge">BIOLOGY FOCUS</div>
+
+                <div className="offer-tag">POPULAR</div>
               </div>
 
               <div className="card-body">
-                <h2>DNA-Prime NEET Series</h2>
+                <h2>NEET Elite Test Pack</h2>
 
                 <p>
-                  NCERT-aligned tactical drills for ultimate biological
-                  supremacy in NEET aspirants.
+                  NCERT based NEET preparation with detailed biology diagrams &
+                  full mock analysis.
                 </p>
 
                 <div className="meta">
                   <span>
                     <BookOpen size={14} />
-                    45 Tests
+                    80 Tests
                   </span>
 
                   <span>
                     <Calendar size={14} />
-                    Ends June 2024
+                    12 Months
                   </span>
+                </div>
+
+                <div className="student-count">
+                  30K+ Students Enrolled
                 </div>
 
                 <div className="bottom">
                   <div>
-                    <small>INVESTMENT</small>
-                    <h4>1,500 SOL</h4>
+                    <small>PRICE</small>
+
+                    <h4>₹3,499</h4>
                   </div>
 
                   <button className="green-btn">
-                    BUY MODULE
+                    Buy Course
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* RIGHT */}
-            <div className="tactical-card">
-              <div className="mini-icon">
-                <FlaskConical size={22} />
+            {/* CARD */}
+            <div className="card">
+              <div className="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1579165466741-7f35e4755183?q=80&w=1200"
+                  alt=""
+                />
+
+                <div className="badge yellow">TRENDING</div>
               </div>
 
-              <div className="popular">POPULAR</div>
+              <div className="card-body">
+                <h2>NEET Physics Tactical</h2>
 
-              <h2>NEET Physics Tactical</h2>
+                <p>
+                  Conceptual NEET Physics with derivation shortcuts & previous
+                  year paper practice.
+                </p>
 
-              <p>
-                Mastering conceptual problems for medical aspirants. Simplified
-                derivations.
-              </p>
+                <div className="meta">
+                  <span>
+                    <Atom size={14} />
+                    20 Full Tests
+                  </span>
 
-              <div className="info">
-                <div>
-                  <small>Total Tests</small>
-                  <h4>20 Full-Length</h4>
+                  <span>
+                    <CheckCircle2 size={14} />
+                    AI Analysis
+                  </span>
                 </div>
 
-                <div>
-                  <small>Subject Focus</small>
-                  <h4>Physics</h4>
-                </div>
-              </div>
-
-              <div className="bottom">
-                <div>
-                  <small>INVESTMENT</small>
-                  <h4>900 SOL</h4>
+                <div className="student-count">
+                  15K+ Students Enrolled
                 </div>
 
-                <button>DETAILS</button>
+                <div className="bottom">
+                  <div>
+                    <small>PRICE</small>
+
+                    <h4>₹999</h4>
+                  </div>
+
+                  <button className="buy-btn">
+                    View Details
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -282,8 +347,8 @@ export default function Marketplace() {
             <BookOpen />
 
             <div>
-              <small>PURCHASED</small>
-              <h3>04</h3>
+              <small>COURSES PURCHASED</small>
+              <h3>08</h3>
             </div>
           </div>
 
@@ -291,8 +356,8 @@ export default function Marketplace() {
             <Trophy />
 
             <div>
-              <small>AVG. ACCURACY</small>
-              <h3>78%</h3>
+              <small>AVERAGE ACCURACY</small>
+              <h3>82%</h3>
             </div>
           </div>
 
@@ -300,7 +365,7 @@ export default function Marketplace() {
             <CheckCircle2 />
 
             <div>
-              <small>TESTS TAKEN</small>
+              <small>TESTS COMPLETED</small>
               <h3>156</h3>
             </div>
           </div>
@@ -309,7 +374,7 @@ export default function Marketplace() {
             <Rocket />
 
             <div>
-              <small>SECTOR RANK</small>
+              <small>ALL INDIA RANK</small>
               <h3>#42</h3>
             </div>
           </div>

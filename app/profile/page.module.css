@@ -5,6 +5,8 @@
 .profileDashboard {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
   background:
     linear-gradient(135deg,
       #071120 0%,
@@ -54,7 +56,11 @@
   position: sticky;
   top: 0;
 
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
 }
 
 /* =========================
@@ -129,7 +135,10 @@
 .mainContent {
   flex: 1;
 
-  overflow-y: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
 
   padding: 34px;
 }
@@ -541,6 +550,8 @@
   .profileDashboard {
     display: block;
     padding-bottom: 16px;
+    overflow-x: hidden;
+    overflow-y: visible;
   }
 
   .mobileProfileActions {

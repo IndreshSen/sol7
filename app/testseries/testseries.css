@@ -15,12 +15,17 @@ body{
 .marketplace{
   display:flex;
   min-height:100vh;
+  min-height:100dvh;
   background:#06122f;
+  overflow-x:hidden;
 }
 
 .main{
   flex:1;
+  min-width:0;
+  max-width:100%;
   padding:30px;
+  overflow-x:hidden;
 }
 
 /* TOPBAR */
@@ -402,7 +407,9 @@ body{
   .tabs{
     width:100%;
     overflow-x:auto;
+    overflow-y:hidden;
     scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
   }
 
   .tabs::-webkit-scrollbar{

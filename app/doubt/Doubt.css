@@ -14,8 +14,10 @@ body {
 .app {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
   background: #020d3a;
   color: white;
+  overflow-x: hidden;
 }
 
 /* Sidebar */
@@ -82,7 +84,10 @@ body {
 
 .main {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   padding: 30px 40px;
+  overflow-x: hidden;
 }
 
 .topbar {
@@ -380,6 +385,7 @@ body {
 
   .main {
     padding: 20px;
+    overflow-x: hidden;
   }
 
   .chat-body {
