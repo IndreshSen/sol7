@@ -27,7 +27,7 @@ export default function SolwarPage() {
 
     setTimeout(() => {
       router.push(
-        `/Solwar/Matchmaking?mode=${encodeURIComponent(
+        `/solwar/matchmaking?mode=${encodeURIComponent(
           selectedMode
         )}`
       );
