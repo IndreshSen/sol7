@@ -1,0 +1,223 @@
+.hero {
+    position: relative;
+
+    min-height: 380px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 4rem;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(10, 31, 68, 0.95),
+            rgba(31, 60, 136, 0.70),
+            rgba(58, 134, 255, 0.20));
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    backdrop-filter: blur(30px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, .35);
+
+    isolation: isolate;
+}
+
+/* Animated Grid */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .04) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(255, 255, 255, .04) 1px,
+            transparent 1px);
+
+    background-size: 40px 40px;
+
+    opacity: .3;
+
+    animation: gridMove 25s linear infinite;
+}
+
+/* Blue Glow */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    top: -150px;
+    right: -150px;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(58, 134, 255, .28),
+            transparent 70%);
+
+    filter: blur(80px);
+
+    animation: pulseGlow 6s ease-in-out infinite;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 10;
+
+    max-width: 760px;
+}
+
+.heroTop {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+}
+
+.badge {
+    padding: .75rem 1.2rem;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(58, 134, 255, .25),
+            rgba(58, 134, 255, .05));
+
+    border: 1px solid rgba(58, 134, 255, .35);
+
+    color: var(--primary);
+
+    font-size: .8rem;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    backdrop-filter: blur(10px);
+}
+
+.online {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+
+    color: var(--text-secondary);
+
+    font-size: .95rem;
+
+    font-weight: 600;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    box-shadow:
+        0 0 10px var(--success),
+        0 0 20px var(--success),
+        0 0 40px var(--success);
+
+    animation: blink 2s infinite;
+}
+
+.heroContent h1 {
+    font-size: clamp(3.5rem, 8vw, 6rem);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    color: white;
+
+    margin-bottom: 1.2rem;
+
+    letter-spacing: -3px;
+
+    text-shadow:
+        0 0 30px rgba(58, 134, 255, .25);
+}
+
+.heroContent p {
+    max-width: 650px;
+
+    color: var(--text-muted);
+
+    font-size: 1.1rem;
+
+    line-height: 1.9;
+}
+
+/* Floating Light */
+
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 20% 20%,
+            rgba(255, 255, 255, .08),
+            transparent 30%),
+        radial-gradient(circle at 80% 80%,
+            rgba(58, 134, 255, .12),
+            transparent 35%);
+
+    pointer-events: none;
+}
+
+/* Animations */
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes gridMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(40px);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .4;
+    }
+}

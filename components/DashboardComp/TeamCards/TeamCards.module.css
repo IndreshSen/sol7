@@ -1,0 +1,106 @@
+/* TeamCards.module.css */
+
+.leftPanel h3 {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-family: var(--font);
+}
+
+.gameCard {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    font-family: var(--font);
+
+    padding: 20px;
+    margin-bottom: 12px;
+
+    border-radius: var(--radius-lg);
+
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-light);
+
+    backdrop-filter: blur(12px);
+
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.gameCard:hover {
+    transform: translateY(-3px);
+    border-color: rgba(58, 134, 255, 0.4);
+}
+
+.active {
+    background: rgba(58, 134, 255, 0.08);
+    border-color: rgba(58, 134, 255, 0.3);
+}
+
+.gameCard h4 {
+    color: var(--text-white);
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.gameCard p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.textAccent {
+    color: var(--primary);
+}
+
+.tagRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.tagNeutral {
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tagAccent {
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(58, 134, 255, 0.12);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.arrow {
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+.gameCard:hover .arrow {
+    transform: translateX(4px);
+    color: var(--primary);
+}
+
+@media (max-width: 768px) {
+    .gameCard {
+        padding: 16px;
+    }
+
+    .gameCard h4 {
+        font-size: 15px;
+    }
+
+    .gameCard p {
+        font-size: 12px;
+    }
+}

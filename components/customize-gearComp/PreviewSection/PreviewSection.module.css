@@ -1,0 +1,162 @@
+.previewCard {
+    position: relative;
+
+    min-height: 320px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-xl);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: var(--shadow-xl);
+}
+
+.glow {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(58, 134, 255, .25),
+            transparent);
+
+    filter: blur(70px);
+
+    animation: pulse 4s infinite;
+}
+
+.previewTag {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    z-index: 2;
+}
+
+.previewIcon {
+    font-size: 90px;
+
+    position: relative;
+    z-index: 2;
+
+    animation: float 4s ease-in-out infinite;
+}
+
+.title {
+    margin-top: 18px;
+
+    color: var(--text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+    z-index: 2;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+
+    margin-top: 6px;
+
+    z-index: 2;
+}
+
+.levelCard {
+    margin-top: 20px;
+
+    padding: 12px 24px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, .05);
+
+    border: 1px solid var(--border-light);
+
+    z-index: 2;
+}
+
+.levelCard span {
+    display: block;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.levelCard strong {
+    color: var(--accent);
+
+    font-size: 22px;
+}
+
+/* Animations */
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: .6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .previewCard {
+        min-height: 260px;
+    }
+
+    .previewIcon {
+        font-size: 70px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+}

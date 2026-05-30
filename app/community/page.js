@@ -3,8 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/lib/firebase";
-import { computeHeaderProfile, readStoredUserJson } from "@/lib/authBroadcast";
-import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
+import {
+  computeHeaderProfile,
+  readStoredUserJson,
+} from "@/lib/authBroadcast";
 import styles from "./page.module.css";
 
 const STORAGE_KEY = "sol7-community-posts";
@@ -42,8 +44,13 @@ function getStoredPosts() {
   if (typeof window === "undefined") return initialPosts;
 
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(stored) && stored.length ? stored : initialPosts;
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    return Array.isArray(stored) && stored.length
+      ? stored
+      : initialPosts;
   } catch {
     return initialPosts;
   }
@@ -51,7 +58,13 @@ function getStoredPosts() {
 
 function getUserLevel() {
   const stored = readStoredUserJson();
-  const level = stored.level || stored.userLevel || stored.rank || "";
+
+  const level =
+    stored.level ||
+    stored.userLevel ||
+    stored.rank ||
+    "";
+
   return level ? `Lvl ${level}` : "Lvl 1";
 }
 
@@ -61,50 +74,59 @@ export default function CommunityPage() {
     avatarSrc:
       "https://ui-avatars.com/api/?name=Profile&background=3A86FF&color=fff&size=64",
   });
-  const [posts, setPosts] = useState(initialPosts);
+
+  const [posts, setPosts] = useState(getStoredPosts());
   const [postText, setPostText] = useState("");
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadingTimer = window.setTimeout(() => {
-      setPosts(getStoredPosts());
-      setLoading(false);
-    }, 650);
-
     const syncProfile = (firebaseUser = auth?.currentUser ?? null) => {
       setProfile(computeHeaderProfile(firebaseUser));
     };
 
     syncProfile();
+
     const unsubAuth =
       auth &&
       onAuthStateChanged(auth, (user) => {
         syncProfile(user);
       });
 
-    const syncStoredProfile = () => syncProfile(auth?.currentUser ?? null);
+    const syncStoredProfile = () =>
+      syncProfile(auth?.currentUser ?? null);
+
     window.addEventListener("storage", syncStoredProfile);
     window.addEventListener("sol7-auth-change", syncStoredProfile);
 
     return () => {
-      window.clearTimeout(loadingTimer);
       unsubAuth?.();
-      window.removeEventListener("storage", syncStoredProfile);
-      window.removeEventListener("sol7-auth-change", syncStoredProfile);
+      window.removeEventListener(
+        "storage",
+        syncStoredProfile
+      );
+      window.removeEventListener(
+        "sol7-auth-change",
+        syncStoredProfile
+      );
     };
   }, []);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-    }
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(posts)
+    );
   }, [posts]);
 
-  const currentUserLevel = useMemo(() => getUserLevel(), [profile.displayName]);
+  const currentUserLevel = useMemo(
+    () => getUserLevel(),
+    [profile.displayName]
+  );
+
   const canPost = postText.trim().length > 0;
 
   const handlePost = () => {
     const text = postText.trim();
+
     if (!text) return;
 
     const nextPost = {
@@ -130,11 +152,17 @@ export default function CommunityPage() {
         <div className={styles.feedSection}>
           <div className={styles.createPost}>
             <div className={styles.createTop}>
-              <img src={profile.avatarSrc} alt="" className={styles.avatar} />
+              <img
+                src={profile.avatarSrc}
+                alt=""
+                className={styles.avatar}
+              />
 
               <textarea
                 value={postText}
-                onChange={(event) => setPostText(event.target.value)}
+                onChange={(e) =>
+                  setPostText(e.target.value)
+                }
                 placeholder={`Post a Tactical Question as ${profile.displayName}...`}
               />
             </div>
@@ -146,50 +174,63 @@ export default function CommunityPage() {
                 <span>{"</>"}</span>
               </div>
 
-              <button type="button" onClick={handlePost} disabled={!canPost}>
+              <button
+                type="button"
+                onClick={handlePost}
+                disabled={!canPost}
+              >
                 Post
               </button>
             </div>
           </div>
 
-          {loading ? (
-            <SkeletonLoader count={3} variant="feed" aria-label="Loading community posts" />
-          ) : (
-            posts.map((post) => (
-              <div className={styles.postCard} key={post.id}>
-                <div className={styles.postHeader}>
-                  <div className={styles.userInfo}>
-                    <img src={post.avatar} alt="" className={styles.avatar} />
+          {posts.map((post) => (
+            <div
+              className={styles.postCard}
+              key={post.id}
+            >
+              <div className={styles.postHeader}>
+                <div className={styles.userInfo}>
+                  <img
+                    src={post.avatar}
+                    alt=""
+                    className={styles.avatar}
+                  />
 
-                    <div>
-                      <div className={styles.nameRow}>
-                        <h3>{post.author}</h3>
-                        <span className={styles.level}>{post.level}</span>
-                        <small>- {post.time}</small>
-                      </div>
+                  <div>
+                    <div className={styles.nameRow}>
+                      <h3>{post.author}</h3>
+                      <span className={styles.level}>
+                        {post.level}
+                      </span>
+                      <small>- {post.time}</small>
                     </div>
                   </div>
-
-                  <span className={styles.more}>...</span>
                 </div>
 
-                <p className={styles.postText}>{post.text}</p>
-
-                <div className={styles.tags}>
-                  {post.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-
-                <div className={styles.postActions}>
-                  <span>Like {post.likes}</span>
-                  <span>Comments {post.comments}</span>
-                  <span>Share {post.shares}</span>
-                  <span>Save</span>
-                </div>
+                <span className={styles.more}>...</span>
               </div>
-            ))
-          )}
+
+              <p className={styles.postText}>
+                {post.text}
+              </p>
+
+              <div className={styles.tags}>
+                {post.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+
+              <div className={styles.postActions}>
+                <span>Like {post.likes}</span>
+                <span>
+                  Comments {post.comments}
+                </span>
+                <span>Share {post.shares}</span>
+                <span>Save</span>
+              </div>
+            </div>
+          ))}
         </div>
 
         <aside className={styles.sidebar}>
@@ -212,52 +253,6 @@ export default function CommunityPage() {
               <p>DEFENSE | EMERGING</p>
               <h4>#CyberShieldMethods</h4>
               <span>942 Tactical Posts</span>
-            </div>
-          </div>
-
-          <div className={styles.sidebarCard}>
-            <h3>Top Pilots</h3>
-
-            <div className={styles.pilot}>
-              <div className={styles.pilotInfo}>
-                <img src={profile.avatarSrc} alt="" />
-                <div>
-                  <h4>{profile.displayName}</h4>
-                  <span>{currentUserLevel} | Your Profile</span>
-                </div>
-              </div>
-
-              <button className={`${styles.followBtn} ${styles.following}`} type="button">
-                You
-              </button>
-            </div>
-
-            <div className={styles.pilot}>
-              <div className={styles.pilotInfo}>
-                <img src="https://i.pravatar.cc/100?img=44" alt="" />
-                <div>
-                  <h4>Z-One Alpha</h4>
-                  <span>Lvl 94 | Sector 1</span>
-                </div>
-              </div>
-
-              <button className={styles.followBtn} type="button">
-                Follow
-              </button>
-            </div>
-
-            <div className={styles.pilot}>
-              <div className={styles.pilotInfo}>
-                <img src="https://i.pravatar.cc/100?img=52" alt="" />
-                <div>
-                  <h4>DataGhost</h4>
-                  <span>Lvl 52 | Sector 4</span>
-                </div>
-              </div>
-
-              <button className={styles.followBtn} type="button">
-                Follow
-              </button>
             </div>
           </div>
         </aside>

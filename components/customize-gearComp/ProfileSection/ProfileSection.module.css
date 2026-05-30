@@ -1,0 +1,184 @@
+.profileCard {
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-xl);
+
+    padding: 28px;
+
+    text-align: center;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: var(--shadow-xl);
+
+    transition: .3s ease;
+}
+
+.profileCard:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(255, 209, 102, .3);
+}
+
+.avatarWrapper {
+    position: relative;
+
+    width: fit-content;
+    margin: auto;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+    font-weight: 800;
+
+    color: white;
+
+    background: var(--gradient);
+
+    box-shadow:
+        0 15px 30px rgba(247, 127, 0, .25);
+}
+
+.online {
+    position: absolute;
+
+    right: 8px;
+    bottom: 8px;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    border: 3px solid white;
+}
+
+.name {
+    margin-top: 18px;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    color: var(--text);
+}
+
+.topperBadge {
+    display: inline-flex;
+    align-items: center;
+
+    margin-top: 12px;
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 209, 102, .12);
+
+    color: var(--accent);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rank {
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.stats {
+    margin-top: 24px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+}
+
+.statCard {
+    padding: 14px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, .04);
+
+    border: 1px solid var(--border-light);
+}
+
+.statCard strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 20px;
+}
+
+.statCard span {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.progressSection {
+    margin-top: 24px;
+}
+
+.progressInfo {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.progressBar {
+    height: 10px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .08);
+
+    overflow: hidden;
+}
+
+.progressFill {
+    width: 86%;
+    height: 100%;
+
+    border-radius: 999px;
+
+    background: var(--gradient);
+}
+
+/* Mobile */
+
+@media (max-width:768px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .avatar {
+        width: 90px;
+        height: 90px;
+
+        font-size: 34px;
+    }
+}

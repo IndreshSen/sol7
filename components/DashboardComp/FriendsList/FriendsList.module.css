@@ -1,0 +1,122 @@
+.friends {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 20px;
+    padding: 22px;
+
+    backdrop-filter: blur(12px);
+}
+
+.friends h4 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    margin-bottom: 20px;
+}
+
+.friend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 0;
+
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.friend:hover {
+    transform: translateX(4px);
+}
+
+.friendAvatar {
+    position: relative;
+}
+
+.friendAvatar img {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid rgba(255, 255, 255, .08);
+}
+
+.statusDot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    border: 2px solid #07193d;
+}
+
+.online {
+    background: #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.inMenu {
+    background: #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.inMatch {
+    background: #ffb800;
+    box-shadow: 0 0 10px #ffb800;
+}
+
+.friendInfo {
+    flex: 1;
+}
+
+.friendInfo h5 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+.friendInfo p {
+    font-size: 12px;
+}
+
+.menu {
+    color: #00ff88;
+}
+
+.match {
+    color: #ffb800;
+}
+
+.onlineText {
+    color: #00ff88;
+}
+
+.friendAction {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    color: rgba(255, 255, 255, .5);
+
+    transition: all .25s ease;
+}
+
+.friend:hover .friendAction {
+    color: #fff;
+    background: rgba(255, 255, 255, .05);
+}

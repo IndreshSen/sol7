@@ -3,7 +3,7 @@
 import React from "react";
 import { useRouter } from "next/navigation";
 import DashboardSidebar from "@/components/DashboardSidebar";
-import SearchField from "@/components/SearchField/SearchField";
+import SearchField from "@/components/s/SearchField/SearchField";
 import "../dashboard/Dashboard.css";
 import "./quiz.css";
 

@@ -15,7 +15,7 @@
   grid-template-columns: 2fr 1fr 1.3fr 1.5fr;
   gap: 48px;
   padding-bottom: 48px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 
@@ -85,7 +85,7 @@
 }
 
 .link:hover {
-  color: var(--primary-light);
+  color: var(--primary);
 }
 
 .downloadText {

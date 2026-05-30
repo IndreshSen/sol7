@@ -1,0 +1,61 @@
+.saveContainer {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.saveBtn {
+    width: 100%;
+    height: 64px;
+
+    border: none;
+    border-radius: var(--radius-lg);
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    transition: all .3s ease;
+
+    box-shadow:
+        0 15px 30px rgba(247, 127, 0, .25);
+}
+
+.saveBtn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 20px 40px rgba(247, 127, 0, .4);
+}
+
+.saveBtn:active {
+    transform: scale(.98);
+}
+
+.saveText {
+    margin-top: 12px;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .saveBtn {
+        height: 56px;
+        font-size: 14px;
+    }
+}

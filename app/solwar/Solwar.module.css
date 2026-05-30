@@ -1,0 +1,30 @@
+/* layout.module.css */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  font-family: var(--font);
+}
+
+.main {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: var(--bg-dark);
+  min-width: 0;
+}
+
+.bottomSection {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .bottomSection {
+    grid-template-columns: 1fr;
+  }
+}

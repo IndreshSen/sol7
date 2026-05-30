@@ -1,0 +1,156 @@
+/* SquadSection.module.css */
+/* Uses the project's CSS variable theme */
+
+.squadSection {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+}
+
+/* ── Header ── */
+.squadHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.squadHeader h4 {
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.squadPower {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.squadPower span {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ── Members Row ── */
+.squadMembers {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ── Single Member Card ── */
+.member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(58, 134, 255, 0.07);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    flex: 1;
+    min-width: 140px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    cursor: default;
+}
+
+.member:hover {
+    border-color: var(--primary);
+    background: var(--primary-50);
+}
+
+/* ── Avatar ── */
+.memberAvatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.memberAvatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    object-fit: cover;
+    display: block;
+    background: var(--bg-dark);
+}
+
+.statusDot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-dark);
+}
+
+.online {
+    background-color: var(--success);
+}
+
+.offline {
+    background-color: var(--text-muted);
+}
+
+.away {
+    background-color: var(--warning);
+}
+
+/* ── Member Info ── */
+.memberInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.memberInfo h5 {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-white);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.memberInfo p {
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ── Add Member Button ── */
+.add {
+    justify-content: center;
+    min-width: 52px;
+    flex: 0 0 52px;
+    padding: 10px;
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--font);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.add:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.add:active {
+    transform: scale(0.96);
+}

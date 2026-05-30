@@ -1,6 +1,6 @@
 import "./testseries.css";
 import DashboardSidebar from "@/components/DashboardSidebar";
-import SearchField from "@/components/SearchField/SearchField";
+import SearchField from "@/components/s/SearchField/SearchField";
 
 import {
   Calendar,

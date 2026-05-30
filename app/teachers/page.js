@@ -1,6 +1,6 @@
 import { fetchTeachers } from '@/lib/api';
 import TeacherCard from '@/components/TeacherCard';
-import SkeletonLoader from '@/components/SkeletonLoader/SkeletonLoader';
+import SkeletonLoader from '@/components/s/SkeletonLoader/SkeletonLoader';
 import styles from './page.module.css';
 
 export const metadata = {

@@ -1,0 +1,89 @@
+.customizePage {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top right,
+            rgba(255, 183, 3, .12),
+            transparent 30%),
+        linear-gradient(135deg,
+            var(--bg-dark),
+            var(--bg));
+
+    padding: 32px;
+
+    color: var(--text);
+
+    font-family: var(--font);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+
+.pageHeader {
+    margin-bottom: 32px;
+}
+
+.pageHeader h1 {
+    font-size: 42px;
+    font-weight: 900;
+
+    margin-bottom: 10px;
+
+    background: var(--gradient);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pageHeader p {
+    color: var(--text-secondary);
+
+    max-width: 600px;
+
+    line-height: 1.6;
+}
+
+/* Hero Grid */
+
+.heroGrid {
+    display: grid;
+
+    grid-template-columns:
+        380px 1fr;
+
+    gap: 24px;
+
+    margin-bottom: 24px;
+}
+
+/* Section spacing */
+
+.section {
+    margin-bottom: 24px;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+    .heroGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .customizePage {
+        padding: 18px;
+    }
+
+    .pageHeader h1 {
+        font-size: 32px;
+    }
+
+    .pageHeader p {
+        font-size: 14px;
+    }
+}

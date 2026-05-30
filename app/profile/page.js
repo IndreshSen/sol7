@@ -11,7 +11,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getStoredUserId } from '@/lib/userApi';
 import DashboardSidebar from '@/components/DashboardSidebar';
-import SkeletonLoader from '@/components/SkeletonLoader/SkeletonLoader';
 
 
 // SVG Icons as components for cleaner markup
@@ -167,7 +166,7 @@ export default function ProfilePage() {
     // If no user is found in either Firebase or localStorage, redirect to login
     const hasUid = !!(firebaseUser?.uid || stored.id || stored.userId || stored.uid || stored.user_id);
     const hasEmail = !!(firebaseUser?.email || stored.email);
-    
+
     if (!hasUid && !hasEmail && !firebaseUser) {
       // Check if we are in the browser before redirecting
       if (typeof window !== 'undefined') {
@@ -179,7 +178,7 @@ export default function ProfilePage() {
     syncProfileFromAuth();
     const unsub = auth
       ? onAuthStateChanged(auth, () => syncProfileFromAuth())
-      : () => {};
+      : () => { };
     const onStorage = () => syncProfileFromAuth();
     window.addEventListener('storage', onStorage);
     return () => {
@@ -193,7 +192,7 @@ export default function ProfilePage() {
       const fetchSaved = async () => {
         const uid = getStoredUserId();
         if (!uid) return;
-        
+
         setLoadingSaved(true);
         try {
           const token = localStorage.getItem('token');
@@ -241,128 +240,128 @@ export default function ProfilePage() {
         <main className={styles.profileMain}>
           <div className={styles.layout}>
             <div className={styles.mainContent}>
-          {/* DASHBOARD AREA */}
-          <div className={styles.dashboardArea}>
+              {/* DASHBOARD AREA */}
+              <div className={styles.dashboardArea}>
 
-            {/* TOP CARDS ROW */}
-            <div className={styles.topCards}>
-              {/* PROFILE CARD */}
-              <div className={`${styles.card} ${styles.profileCard}`}>
-                <div className={styles.avatarWrap}>
-                  <img src={avatarSrc} alt={displayName} className={styles.avatarImg} />
-                  <button className={styles.cameraBtn} aria-label="Change photo">
-                    <Icons.Camera />
-                  </button>
-                </div>
-                <h2 className={styles.profileName}>{displayName}</h2>
-                <p className={styles.profileEmail}>{profileEmail || '—'}</p>
-                {studyGoal && (
-                  <div className={styles.goalBadge}>
-                    Goal: {studyGoal}
-                  </div>
-                )}
-
-                <div className={styles.profileActions}>
-                  <Link href="/profile/edit" className={styles.actionBtn}>
-                    <Icons.Edit /> Edit Profile
-                  </Link>
-                  <button className={`${styles.actionBtn} ${styles.primaryBtn}`}>
-                    Become a Teacher
-                  </button>
-                </div>
-              </div>
-
-              {/* STATS CARD */}
-              <div className={`${styles.card} ${styles.statsCard}`}>
-                <div className={styles.statsGrid}>
-                  <div className={styles.statBox}>
-                    <span className={styles.statNumber}>0</span>
-                    <span className={styles.statLabel}>POSTS</span>
-                  </div>
-                  <div className={styles.statBox}>
-                    <span className={styles.statNumber}>0</span>
-                    <span className={styles.statLabel}>REPLIES</span>
-                  </div>
-                  <div className={styles.statBox}>
-                    <span className={styles.statNumber}>0</span>
-                    <span className={styles.statLabel}>UPVOTED</span>
-                  </div>
-                  <div className={`${styles.statBox} ${styles.highlight}`}>
-                    <span className={styles.statNumber}>5</span>
-                    <span className={styles.statLabel}>EARNED</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* WALLET BANNER */}
-            <div className={styles.walletBanner}>
-              <div className={styles.walletLeft}>
-                <div className={styles.walletIconWrap}>
-                  <Icons.Coin />
-                </div>
-                <div className={styles.walletInfo}>
-                  <span className={styles.walletLabel}>SolCoin Balance</span>
-                  <span className={styles.walletAmount}>0</span>
-                </div>
-              </div>
-
-              <button className={styles.buyCoinsBtn}>
-                <Icons.Plus /> Buy Coins
-              </button>
-            </div>
-
-            {/* TABS CONTAINER */}
-            <div className={styles.tabsContainer}>
-              <div className={styles.tabsHeader}>
-                {['Posts', 'Replies', 'Upvoted', 'Saved'].map(tab => (
-                  <button
-                    key={tab}
-                    className={`${styles.tabBtn} ${activeTab === tab ? styles.active : ''}`}
-                    onClick={() => setActiveTab(tab)}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-
-              <div className={styles.tabContent}>
-                {activeTab === 'Saved' ? (
-                  loadingSaved ? (
-                    <SkeletonLoader count={3} variant="list" aria-label="Loading saved items" />
-                  ) : savedItems.length > 0 ? (
-                    <div className={styles.savedList}>
-                      {savedItems.map(item => (
-                        <div key={item.id} className={styles.savedItem}>
-                          <div className={styles.savedInfo}>
-                            <h4 className={styles.savedTitle}>{item.title}</h4>
-                            <span className={styles.savedMeta}>{item.type} • {item.date}</span>
-                          </div>
-                        </div>
-                      ))}
+                {/* TOP CARDS ROW */}
+                <div className={styles.topCards}>
+                  {/* PROFILE CARD */}
+                  <div className={`${styles.card} ${styles.profileCard}`}>
+                    <div className={styles.avatarWrap}>
+                      <img src={avatarSrc} alt={displayName} className={styles.avatarImg} />
+                      <button className={styles.cameraBtn} aria-label="Change photo">
+                        <Icons.Camera />
+                      </button>
                     </div>
-                  ) : (
-                    <>
-                      <div className={styles.emptyStateIcon}>
-                        <Icons.FileText />
+                    <h2 className={styles.profileName}>{displayName}</h2>
+                    <p className={styles.profileEmail}>{profileEmail || '—'}</p>
+                    {studyGoal && (
+                      <div className={styles.goalBadge}>
+                        Goal: {studyGoal}
                       </div>
-                      <h3 className={styles.emptyStateTitle}>No saved items yet</h3>
-                      <p className={styles.emptyStateSubtitle}>Bookmark interesting posts to see them here</p>
-                    </>
-                  )
-                ) : (
-                  <>
-                    <div className={styles.emptyStateIcon}>
-                      <Icons.FileText />
-                    </div>
-                    <h3 className={styles.emptyStateTitle}>No {activeTab.toLowerCase()} yet</h3>
-                    <p className={styles.emptyStateSubtitle}>Share your first academic insight or listing</p>
-                  </>
-                )}
-              </div>
-            </div>
+                    )}
 
-          </div>
+                    <div className={styles.profileActions}>
+                      <Link href="/profile/edit" className={styles.actionBtn}>
+                        <Icons.Edit /> Edit Profile
+                      </Link>
+                      <button className={`${styles.actionBtn} ${styles.primaryBtn}`}>
+                        Become a Teacher
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* STATS CARD */}
+                  <div className={`${styles.card} ${styles.statsCard}`}>
+                    <div className={styles.statsGrid}>
+                      <div className={styles.statBox}>
+                        <span className={styles.statNumber}>0</span>
+                        <span className={styles.statLabel}>POSTS</span>
+                      </div>
+                      <div className={styles.statBox}>
+                        <span className={styles.statNumber}>0</span>
+                        <span className={styles.statLabel}>REPLIES</span>
+                      </div>
+                      <div className={styles.statBox}>
+                        <span className={styles.statNumber}>0</span>
+                        <span className={styles.statLabel}>UPVOTED</span>
+                      </div>
+                      <div className={`${styles.statBox} ${styles.highlight}`}>
+                        <span className={styles.statNumber}>5</span>
+                        <span className={styles.statLabel}>EARNED</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* WALLET BANNER */}
+                <div className={styles.walletBanner}>
+                  <div className={styles.walletLeft}>
+                    <div className={styles.walletIconWrap}>
+                      <Icons.Coin />
+                    </div>
+                    <div className={styles.walletInfo}>
+                      <span className={styles.walletLabel}>SolCoin Balance</span>
+                      <span className={styles.walletAmount}>0</span>
+                    </div>
+                  </div>
+
+                  <button className={styles.buyCoinsBtn}>
+                    <Icons.Plus /> Buy Coins
+                  </button>
+                </div>
+
+                {/* TABS CONTAINER */}
+                <div className={styles.tabsContainer}>
+                  <div className={styles.tabsHeader}>
+                    {['Posts', 'Replies', 'Upvoted', 'Saved'].map(tab => (
+                      <button
+                        key={tab}
+                        className={`${styles.tabBtn} ${activeTab === tab ? styles.active : ''}`}
+                        onClick={() => setActiveTab(tab)}
+                      >
+                        {tab}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className={styles.tabContent}>
+                    {activeTab === 'Saved' ? (
+                      loadingSaved ? (
+                        <SkeletonLoader count={3} variant="list" aria-label="Loading saved items" />
+                      ) : savedItems.length > 0 ? (
+                        <div className={styles.savedList}>
+                          {savedItems.map(item => (
+                            <div key={item.id} className={styles.savedItem}>
+                              <div className={styles.savedInfo}>
+                                <h4 className={styles.savedTitle}>{item.title}</h4>
+                                <span className={styles.savedMeta}>{item.type} • {item.date}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <>
+                          <div className={styles.emptyStateIcon}>
+                            <Icons.FileText />
+                          </div>
+                          <h3 className={styles.emptyStateTitle}>No saved items yet</h3>
+                          <p className={styles.emptyStateSubtitle}>Bookmark interesting posts to see them here</p>
+                        </>
+                      )
+                    ) : (
+                      <>
+                        <div className={styles.emptyStateIcon}>
+                          <Icons.FileText />
+                        </div>
+                        <h3 className={styles.emptyStateTitle}>No {activeTab.toLowerCase()} yet</h3>
+                        <p className={styles.emptyStateSubtitle}>Share your first academic insight or listing</p>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+              </div>
 
             </div>
           </div>

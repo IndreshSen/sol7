@@ -1,0 +1,106 @@
+.missionCard {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 22px;
+
+    backdrop-filter: blur(12px);
+
+    transition: all 0.3s ease;
+}
+
+.missionCard:hover {
+    border-color: rgba(255, 184, 0, 0.25);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.missionTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 22px;
+
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.missionTitle svg {
+    color: #ffb800;
+}
+
+.mission {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.progress {
+    height: 7px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 999px;
+    overflow: hidden;
+
+    margin-bottom: 22px;
+}
+
+.fill {
+    height: 100%;
+    width: 35%;
+
+    background: linear-gradient(90deg,
+            #ffb800,
+            #ffd166);
+
+    border-radius: 999px;
+
+    box-shadow:
+        0 0 10px rgba(255, 184, 0, 0.4),
+        0 0 20px rgba(255, 184, 0, 0.2);
+}
+
+.fillLarge {
+    width: 70%;
+}
+
+.reward {
+    margin-top: 10px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 184, 0, 0.08);
+    border: 1px solid rgba(255, 184, 0, 0.15);
+
+    text-align: center;
+
+    color: #ffb800;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .missionCard {
+        padding: 18px;
+    }
+
+    .missionTitle {
+        font-size: 13px;
+    }
+
+    .mission {
+        font-size: 12px;
+    }
+}

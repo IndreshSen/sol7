@@ -1,13 +1,28 @@
 "use client";
-
+import DashboardHeader from "@/components/DashboardComp/DashboardHeader/DashboardHeader";
+import SquadSection from "@/components/DashboardComp/SquadSection/SquadSection";
+import TeamCards from "@/components/DashboardComp/TeamCards/TeamCards";
+import FriendsList from "@/components/DashboardComp/FriendsList/FriendsList";
+import AgentCard from "@/components/DashboardComp/AgentCard/AgentCard";
+import MissionCard from "@/components/DashboardComp/MissionCard/MissionCard";
+import LeaderboardCard from "@/components/DashboardComp/LeaderboardCard/LeaderboardCard";
+import EventsSection from "@/components/DashboardComp/EventsSection/EventsSection";
+import BattleButton from "@/components/DashboardComp/BattleButton/BattleButton";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { readLoggedInFromStorage, readStoredUserJson } from "@/lib/authBroadcast";
 import DashboardSidebar from "@/components/DashboardSidebar";
-import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import "./Dashboard.css";
+import {
+  Plus,
+  ArrowRight,
+  Trophy,
+  Star,
+  FlaskConical,
+  Pencil
+} from "lucide-react";
 
 const Icon = ({ children, size = 18 }) => (
   <svg
@@ -256,189 +271,32 @@ export default function Dashboard() {
       <DashboardSidebar active="dashboard" />
 
       <main className="main">
-        <div className="topbar glass">
-          <div className="search-box">
-            <Search size={18} />
-            <input type="text" placeholder="Search dashboard..." />
-          </div>
 
-          <div className="top-right">
-            <div className="top-pill">{levelLabel}</div>
-            <div className="top-pill">{xpLabel}</div>
-            <div className="top-pill">{coinsLabel}</div>
-            <button className="icon-btn" type="button" aria-label="Notifications">
-              <Bell size={18} />
-            </button>
-          </div>
-        </div>
+        <DashboardHeader />
 
-        <section className="hero glass">
-          <img
-            src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1600&auto=format&fit=crop"
-            alt=""
-            className="hero-bg"
-          />
-          <div className="hero-overlay"></div>
-
-          <div className="hero-content">
-            <div className="live-tag">
-              {dashboardLoading ? "Loading dashboard" : "Live dashboard"}
-            </div>
-            <h2>
-              Welcome back:
-              <span> your Sol7 hub</span>
-            </h2>
-            <p>
-              {dashboardError
-                ? dashboardError
-                : hasActivity
-                  ? `You have ${stats.posts || 0} community doubts, ${stats.teachers || 0} teachers, and ${stats.answers || 0} answers available right now.`
-                  : "Your dashboard is connected. Real activity will appear here as soon as your backend returns feed, teacher, and user stats."}
-            </p>
-            <div className="hero-buttons">
-              <button
-                className="primary-btn"
-                type="button"
-                onClick={() => router.push("/doubt")}
-              >
-                Ask a Doubt
-              </button>
-              <button className="secondary-btn" type="button">
-                Find Teachers
-              </button>
-            </div>
-          </div>
-        </section>
+        <SquadSection />
 
         <div className="content-grid">
-          <div className="card glass arena-card">
-            <div className="card-top">
-              <h3>Active Teachers</h3>
-              <span>View All</span>
-            </div>
 
-            <div className="arena-grid">
-              {arenas.length > 0 ? (
-                arenas.map((arena) => (
-                  <div className="arena-box" key={arena.id}>
-                    <img src={arena.image} alt="" />
-                    <h4>{arena.title}</h4>
-                    <p>{arena.meta}</p>
-                    <div className="progress">
-                      <div className="progress-fill" style={{ width: arena.progress }}></div>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                dashboardLoading ? (
-                  <SkeletonLoader count={2} variant="card" aria-label="Loading teachers" />
-                ) : (
-                  <div className="empty-state">No teachers found yet.</div>
-                )
-              )}
-            </div>
+          <div className="left-panel">
+            <TeamCards />
+            <FriendsList />
           </div>
 
-          <div className="card glass">
-            <div className="card-top">
-              <h3>Trending Discussions</h3>
-            </div>
+          <AgentCard />
 
-            <div className="discussion">
-              {discussions.length > 0 ? (
-                discussions.map((discussion) => (
-                  <div className="discussion-item" key={discussion.id}>
-                    <h4>{discussion.title}</h4>
-                    <span>{discussion.meta}</span>
-                  </div>
-                ))
-              ) : (
-                dashboardLoading ? (
-                  <SkeletonLoader count={3} variant="list" aria-label="Loading discussions" />
-                ) : (
-                  <div className="empty-state">No discussions found yet.</div>
-                )
-              )}
-            </div>
-
-            <button className="forum-btn" type="button">
-              Go to Forum
-            </button>
+          <div className="right-panel">
+            <MissionCard />
+            <LeaderboardCard />
           </div>
 
-          <div className="card glass reel-card">
-            <div className="card-top">
-              <h3>Latest Highlight</h3>
-              <MoreVertical size={18} />
-            </div>
-
-            <img
-              src={
-                featured?.image ||
-                "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?q=80&w=1200"
-              }
-              alt=""
-              className="reel-img"
-            />
-
-            <div className="reel-content">
-              <h4>{featured?.title || "No highlight available yet"}</h4>
-              <p>{featured?.author || "Sol7 Community"}</p>
-            </div>
-          </div>
-
-          <div className="card glass small-card">
-            <div className="small-icon">?</div>
-            <h3>Daily Quiz</h3>
-            <p>
-              {hasPositiveNumber(stats.posts)
-                ? `${stats.posts} fresh community questions can help you practice today.`
-                : "Fresh community questions will appear here when feed data is available."}
-            </p>
-            <div className="small-footer">
-              <span>{hasPositiveNumber(stats.answers) ? `${stats.answers} answers` : "Answers syncing"}</span>
-              <span>{hasPositiveNumber(stats.posts) ? `${stats.posts} doubts` : "Doubts syncing"}</span>
-            </div>
-          </div>
-
-          <div className="card glass small-card">
-            <div className="small-icon">?</div>
-            <h3>Doubt Portal</h3>
-            <p>
-              {hasPositiveNumber(stats.teachers)
-                ? `Connect with ${stats.teachers} available teachers and solve your next doubt.`
-                : "Available teachers will appear here when teacher data is available."}
-            </p>
-            <div className="small-footer">
-              <span>{hasPositiveNumber(stats.teachers) ? `${stats.teachers} teachers` : "Teachers syncing"}</span>
-              <span>Live help</span>
-            </div>
-          </div>
-
-          <div className="card glass progress-card">
-            <div>
-              <h3>Season Progress</h3>
-              <p>
-                {hasPositiveNumber(stats.nextLevelXp) ? (
-                  <>
-                    You are {stats.nextLevelXp} XP away from
-                    <span> Level {(stats.level || 1) + 1}</span>
-                  </>
-                ) : (
-                  "Progress data will appear after your first activity."
-                )}
-              </p>
-            </div>
-
-            <div className="season-progress">
-              <div className="season-fill" style={{ width: `${stats.progress || 0}%` }}></div>
-            </div>
-
-            <button className="claim-btn" type="button">
-              Claim Rewards
-            </button>
-          </div>
         </div>
+
+        <div className="bottom-row">
+          <EventsSection />
+          <BattleButton />
+        </div>
+
       </main>
     </div>
   );

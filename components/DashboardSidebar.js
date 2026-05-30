@@ -101,8 +101,8 @@ const SignOutIcon = ({ size }) => (
 
 const getActiveFromPathname = (pathname) => {
   if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) return "dashboard";
-  if (pathname === "/BattleLobby" || pathname.startsWith("/BattleLobby/")) return "solwar";
-  if (pathname === "/Battleground" || pathname.startsWith("/Battleground/")) return "battleground";
+  if (pathname === "/solwar" || pathname.startsWith("/solwar/")) return "solwar";
+  if (pathname === "/battleground" || pathname.startsWith("/battleground/")) return "battleground";
   if (pathname === "/quiz" || pathname.startsWith("/quiz/")) return "quiz";
   if (pathname === "/doubt" || pathname.startsWith("/doubt/")) return "doubt";
   if (pathname === "/testseries" || pathname.startsWith("/testseries/")) return "testseries";
@@ -129,79 +129,81 @@ export default function DashboardSidebar({ active }) {
       console.error("Logout error:", error);
     }
   };
-
   return (
     <>
       {/* Desktop & Tablet Sidebar */}
       <aside className={styles.sidebar}>
-        <div className={styles.sidebarMenu}>
-          <button
-            className={`${styles.menuItem} ${currentActive === "dashboard" ? styles.active : ""}`}
-            type="button"
-            onClick={() => router.push("/dashboard")}
-          >
-            <LayoutDashboard size={18} />
-            <span>Dashboard</span>
-          </button>
+        <div>
 
-          <button
-            className={`${styles.menuItem} ${currentActive === "solwar" ? styles.active : ""}`}
-            type="button"
-            onClick={() => router.push("/BattleLobby")}
-          >
-            <Swords size={18} />
-            <span>Sol War</span>
-          </button>
+          <div className={styles.sidebarMenu}>
+            <button
+              className={`${styles.menuItem} ${currentActive === "dashboard" ? styles.active : ""}`}
+              type="button"
+              onClick={() => router.push("/dashboard")}
+            >
+              <LayoutDashboard size={18} />
+              <span>Dashboard</span>
+            </button>
 
-          <button
-            className={`${styles.menuItem} ${currentActive === "battleground" ? styles.active : ""}`}
-            type="button"
-            onClick={() => router.push("/Battleground")}
-          >
-            <Gamepad2 size={18} />
-            <span>Battleground</span>
-          </button>
+            <button
+              className={`${styles.menuItem} ${currentActive === "solwar" ? styles.active : ""}`}
+              type="button"
+              onClick={() => router.push("/solwar")}
+            >
+              <Swords size={18} />
+              <span>Sol War</span>
+            </button>
 
-          <button
-            className={`${styles.menuItem} ${currentActive === "quiz" ? styles.active : ""}`}
-            type="button"
-            onClick={() => router.push("/quiz")}
-          >
-            <ClipboardList size={18} />
-            <span>Quiz</span>
-          </button>
+            <button
+              className={`${styles.menuItem} ${currentActive === "battleground" ? styles.active : ""}`}
+              type="button"
+              onClick={() => router.push("/battleground")}
+            >
+              <Gamepad2 size={18} />
+              <span>Battleground</span>
+            </button>
 
-          <button
-            className={`${styles.menuItem} ${currentActive === "doubt" ? styles.active : ""}`}
-            type="button"
-            onClick={() => router.push("/doubt")}
-          >
-            <HelpCircle size={18} />
-            <span>Doubt</span>
-          </button>
+            <button
+              className={`${styles.menuItem} ${currentActive === "quiz" ? styles.active : ""}`}
+              type="button"
+              onClick={() => router.push("/quiz")}
+            >
+              <ClipboardList size={18} />
+              <span>Quiz</span>
+            </button>
 
-          <button
-            className={`${styles.menuItem} ${currentActive === "testseries" ? styles.active : ""}`}
-            type="button"
-            onClick={() => router.push("/testseries")}
-          >
-            <FileText size={18} />
-            <span>Test Series</span>
-          </button>
+            <button
+              className={`${styles.menuItem} ${currentActive === "doubt" ? styles.active : ""}`}
+              type="button"
+              onClick={() => router.push("/doubt")}
+            >
+              <HelpCircle size={18} />
+              <span>Doubt</span>
+            </button>
 
-          <button
-            className={`${styles.menuItem} ${currentActive === "reel" ? styles.active : ""}`}
-            type="button"
-            onClick={() => router.push("/reel")}
-          >
-            <Clapperboard size={18} />
-            <span>Reels</span>
-          </button>
+            <button
+              className={`${styles.menuItem} ${currentActive === "testseries" ? styles.active : ""}`}
+              type="button"
+              onClick={() => router.push("/testseries")}
+            >
+              <FileText size={18} />
+              <span>Test Series</span>
+            </button>
+
+            <button
+              className={`${styles.menuItem} ${currentActive === "reel" ? styles.active : ""}`}
+              type="button"
+              onClick={() => router.push("/reel")}
+            >
+              <Clapperboard size={18} />
+              <span>Reels</span>
+            </button>
+          </div>
         </div>
 
         <div className={styles.sidebarFooter}>
           <button className={styles.upgradeBtn} type="button">
-            <span>Upgrade to Pro</span>
+            <span>Upgrade to Elite</span>
           </button>
 
           <button
@@ -237,7 +239,7 @@ export default function DashboardSidebar({ active }) {
 
         <button
           className={`${styles.mobileBottomNavItem} ${currentActive === "solwar" ? styles.active : ""}`}
-          onClick={() => router.push("/BattleLobby")}
+          onClick={() => router.push("/solwar")}
           type="button"
         >
           <Swords size={18} />
@@ -255,7 +257,7 @@ export default function DashboardSidebar({ active }) {
 
         <button
           className={`${styles.mobileBottomNavItem} ${currentActive === "battleground" ? styles.active : ""}`}
-          onClick={() => router.push("/Battleground")}
+          onClick={() => router.push("/battleground")}
           type="button"
         >
           <Gamepad2 size={18} />
