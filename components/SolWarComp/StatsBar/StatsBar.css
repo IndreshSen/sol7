@@ -1,0 +1,82 @@
+/* ==========================================================================
+   StatsBar Style - SolWarComp
+   ========================================================================== */
+
+.stats-bar-container {
+    width: 100%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    /* 12px */
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(8px);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+/* नंबरों की स्टाइलिंग */
+.stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-white);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+/* विनर स्ट्रीक के लिए गोल्ड/येलो हाइलाइट */
+.stat-number.highlight-gold {
+    color: var(--accent-strong);
+    /* #FFB703 */
+    text-shadow: 0 0 15px rgba(255, 183, 3, 0.2);
+}
+
+/* नीचे लिखे छोटे टेक्स्ट की स्टाइलिंग */
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+}
+
+/* बीच वाले आइटम के लिए लेफ्ट और राइट बॉर्डर्स (सेपरेटर) */
+.border-center {
+    border-left: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+}
+
+/* ── रेस्पॉन्सिवनेस (Mobile Friendly) ── */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+        /* मोबाइल पर तीनों एक के नीचे एक आ जाएंगे */
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .border-center {
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
+        padding: 1.5rem 0;
+    }
+
+    .stat-number {
+        font-size: 1.75rem;
+    }
+}

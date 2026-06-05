@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Quick Actions Section Layout & Component Styles
+   ========================================================================== */
+
+/* पूरे क्विक एक्शन्स सेक्शन का बाहरी कंटेनर */
+.quick-actions-container {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* सेक्शन का मुख्य टाइटल (QUICK ACTIONS) */
+.quick-actions-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+/* 3-Column Full Width Responsive Grid Layout */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* मोबाइल पर तीनों बॉक्सेस एक के नीचे एक फुल विड्थ में होंगे */
+    gap: 16px;
+    width: 100%;
+}
+
+/* टैबलेट और डेस्कटॉप स्क्रीन्स के लिए */
+@media (min-width: 768px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(3, 1fr);
+        /* बड़ी स्क्रीन पर तीनों बॉक्सेस बराबर 3 कॉलम में सेट हो जाएंगे */
+    }
+}
+
+/* प्रत्येक क्विक एक्शन बॉक्स का स्टाइल (Syllabus, Papers, Mock Tests) */
+.quick-action-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: rgba(255, 255, 255, 0.03);
+    /* हल्का फ्रॉस्टेड लुक */
+    border: 1px solid var(--border-light);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    width: 100%;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* बॉक्स पर होवर करने का इफेक्ट (ग्लो और थोड़ा सा लिफ्ट) */
+.quick-action-item:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: var(--border);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* एसवीजी आइकॉन का साइज और कलर */
+.action-svg-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+
+/* बॉक्स के अंदर का टेक्स्ट */
+.action-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+
+/* होवर करने पर आइकॉन और टेक्स्ट का कलर व्हाइट होना */
+.quick-action-item:hover .action-svg-icon,
+.quick-action-item:hover .action-text {
+    color: var(--text-white);
+}
+
+/* यूटिलिटी क्लास */
+.cursor-pointer {
+    cursor: pointer;
+}

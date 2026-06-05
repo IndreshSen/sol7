@@ -1,5 +1,4 @@
 import "./Doubt.css";
-import DashboardSidebar from "@/components/DashboardSidebar";
 import {
   Bell,
   Send,
@@ -12,7 +11,6 @@ import {
 export default function TacticalHub() {
   return (
     <div className="app">
-     <DashboardSidebar  />
       {/* Sidebar */}
       {/* <aside className="sidebar">
         <div>

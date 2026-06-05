@@ -3,27 +3,25 @@ import styles from "./HeroSection.module.css";
 export default function HeroSection() {
     return (
         <section className={styles.hero}>
-            <div className={styles.heroOverlay}></div>
+            <div className={styles.heroIcon}>⚔️</div>
 
-            <div className={styles.heroContent}>
-                <div className={styles.heroTop}>
-                    <span className={styles.badge}>
-                        Sol War
-                    </span>
+            <p className={styles.heroTag}>REAL-TIME 1V1 QUIZ CLASH</p>
 
-                    <span className={styles.online}>
-                        <span className={styles.dot}></span>
-                        2.4k Warriors Online
-                    </span>
-                </div>
+            <h1 className={styles.heroTitle}>
+                CONQUER THE
+                <span> QUIZ ARENA</span>
+            </h1>
 
-                <h1>Battle Lobby</h1>
+            <p className={styles.heroDesc}>
+                Clash with players, answer fast, secure correct streaks and
+                claim the total coin pot.
+            </p>
 
-                <p>
-                    Prepare for high-speed intellectual combat.
-                    Match against players worldwide and climb
-                    the leaderboard.
-                </p>
+            <div className={styles.heroBtns}>
+                <button className={styles.primaryBtn}>START BATTLING</button>
+                <button className={styles.secondaryBtn}>
+                    VIEW LEADERBOARDS
+                </button>
             </div>
         </section>
     );

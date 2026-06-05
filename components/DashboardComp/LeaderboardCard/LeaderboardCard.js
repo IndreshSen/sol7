@@ -14,6 +14,7 @@ export default function LeaderboardCard() {
 
                 <div className={styles.rankInfo}>
                     <h4>#124</h4>
+
                     <p>
                         Lumina Tier
                         <br />

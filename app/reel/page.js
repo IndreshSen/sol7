@@ -1,7 +1,6 @@
 "use client";
 import './ReelPage.css';
 import { useState } from "react";
-import DashboardSidebar from "@/components/DashboardSidebar";
 import {
     Heart,
     MessageCircle,
@@ -44,99 +43,98 @@ export default function ReelQuizPage() {
 
     return (
         <div className="dashboard">
-            <DashboardSidebar active="reel" />
             <main className="main-content reel-main-content">
                 <div className="reel-page">
-            {quizData.map((quiz) => (
-                <div className="reel-container" key={quiz.id}>
+                    {quizData.map((quiz) => (
+                        <div className="reel-container" key={quiz.id}>
 
-                    {/* BACKGROUND */}
-                    <img
-                        src={quiz.image}
-                        alt=""
-                        className="reel-bg"
-                    />
-
-                    {/* OVERLAY */}
-                    <div className="overlay"></div>
-
-                    {/* RIGHT ICONS */}
-                    <div className="side-icons">
-
-                        <div className="icon-box">
-                            <button className="icon-btn">
-                                <Heart />
-                            </button>
-                            <span className="icon-count">24k</span>
-                        </div>
-
-                        <div className="icon-box">
-                            <button className="icon-btn">
-                                <MessageCircle />
-                            </button>
-                            <span className="icon-count">1.2k</span>
-                        </div>
-
-                        <div className="icon-box">
-                            <button className="icon-btn">
-                                <Bookmark />
-                            </button>
-                        </div>
-
-                        <div className="icon-box">
-                            <button className="icon-btn">
-                                <Share2 />
-                            </button>
-                        </div>
-
-                    </div>
-
-                    {/* QUIZ CONTENT */}
-                    <div className="quiz-content">
-
-                        <div className="profile-row">
+                            {/* BACKGROUND */}
                             <img
-                                src="https://i.pravatar.cc/100"
+                                src={quiz.image}
                                 alt=""
-                                className="profile-img"
+                                className="reel-bg"
                             />
 
-                            <span className="username">
-                                physics.world
-                            </span>
+                            {/* OVERLAY */}
+                            <div className="overlay"></div>
 
-                            <button className="follow-btn">
-                                Follow
-                            </button>
+                            {/* RIGHT ICONS */}
+                            <div className="side-icons">
+
+                                <div className="icon-box">
+                                    <button className="icon-btn">
+                                        <Heart />
+                                    </button>
+                                    <span className="icon-count">24k</span>
+                                </div>
+
+                                <div className="icon-box">
+                                    <button className="icon-btn">
+                                        <MessageCircle />
+                                    </button>
+                                    <span className="icon-count">1.2k</span>
+                                </div>
+
+                                <div className="icon-box">
+                                    <button className="icon-btn">
+                                        <Bookmark />
+                                    </button>
+                                </div>
+
+                                <div className="icon-box">
+                                    <button className="icon-btn">
+                                        <Share2 />
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            {/* QUIZ CONTENT */}
+                            <div className="quiz-content">
+
+                                <div className="profile-row">
+                                    <img
+                                        src="https://i.pravatar.cc/100"
+                                        alt=""
+                                        className="profile-img"
+                                    />
+
+                                    <span className="username">
+                                        physics.world
+                                    </span>
+
+                                    <button className="follow-btn">
+                                        Follow
+                                    </button>
+                                </div>
+
+                                <h1 className="question">
+                                    {quiz.question}
+                                </h1>
+
+                                {/* OPTIONS */}
+                                <div className="options">
+                                    {quiz.options.map((option, i) => (
+                                        <button className="option" key={i}>
+
+                                            <div className="option-letter">
+                                                {String.fromCharCode(65 + i)}
+                                            </div>
+
+                                            <span>{option}</span>
+
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* MUSIC */}
+                            <div className="music-bar">
+                                🎵 Physics Quiz • Learn With Reels
+                            </div>
+
                         </div>
-
-                        <h1 className="question">
-                            {quiz.question}
-                        </h1>
-
-                        {/* OPTIONS */}
-                        <div className="options">
-                            {quiz.options.map((option, i) => (
-                                <button className="option" key={i}>
-
-                                    <div className="option-letter">
-                                        {String.fromCharCode(65 + i)}
-                                    </div>
-
-                                    <span>{option}</span>
-
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* MUSIC */}
-                    <div className="music-bar">
-                        🎵 Physics Quiz • Learn With Reels
-                    </div>
-
-                </div>
-            ))}
+                    ))}
                 </div>
             </main>
         </div>

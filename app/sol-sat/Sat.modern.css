@@ -1,0 +1,108 @@
+/* ==========================================================================
+   TargetExam Layout Styles (Using Your Theme Variables)
+   ========================================================================== */
+
+/* Base Font Applying */
+body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 1. Main Dashboard Wrapper */
+.dashboard-wrapper.bg-space-blue {
+    display: flex;
+    min-height: 100vh;
+    /* आपकी थीम का मुख्य बैकग्राउंड */
+    background-color: var(--bg);
+    /* थोड़ा सा स्पेस लुक देने के लिए डार्क ओवरले और ग्रेडिएंट मिक्स */
+    background-image:
+        radial-gradient(circle at 0% 0%, var(--primary-light) 0%, transparent 35%),
+        linear-gradient(180deg, transparent, var(--bg-dark));
+    overflow-x: hidden;
+}
+
+/* 2. Main Content Area */
+.dashboard-main {
+    flex: 1;
+    /* यह साइडबार के बाद बची हुई पूरी जगह खुद ले लेगा */
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    /* GoalSection और QuickActions के बीच का स्पेस */
+    max-width: var(--hmax-width);
+    /* आपके वेरिएबल के हिसाब से 1400px */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 3. Outer Wrapper for Child Components (GoalSection & QuickActions) */
+/* यह अंदर आने वाले सेक्शन्स को कार्ड जैसा लुक देगा */
+.dashboard-main>section,
+.dashboard-main>div {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    /* 16px */
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* कार्ड्स पर होवर इफेक्ट */
+.dashboard-main>section:hover,
+.dashboard-main>div:hover {
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px -5px var(--primary-50);
+    transform: translateY(-2px);
+}
+
+/* 4. Headings inside Sections */
+.dashboard-main h1,
+.dashboard-main h2,
+.dashboard-main h3 {
+    color: var(--text-white);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* सेकेंडरी टेक्स्ट या पैराग्राफ्स के लिए */
+.dashboard-main p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* 5. Responsive Layout (Mobile & Tablets) */
+@media (max-width: 1024px) {
+    .dashboard-main {
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* मोबाइल पर साइडबार ऊपर और मेन कंटेंट नीचे आ जाएगा */
+    .dashboard-wrapper.bg-space-blue {
+        flex-direction: column;
+    }
+
+    .dashboard-main {
+        padding: 1.25rem;
+        gap: 1.5rem;
+    }
+
+    .dashboard-main>section,
+    .dashboard-main>div {
+        padding: 1.5rem 1.25rem;
+        border-radius: var(--radius-md);
+        /* 12px for mobile */
+    }
+}

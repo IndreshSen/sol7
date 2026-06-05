@@ -32,235 +32,97 @@
   object-fit: contain;
 }
 
+/* Navigation */
 .nav {
+  flex: 1;
+
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 32px;
+
+  gap: 40px;
 }
 
-.navLink,
-.navLinkButton {
-  font-size: 0.938rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: color 0.2s ease;
-  position: relative;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  text-align: left;
-  font-family: inherit;
+.navLink {
+  color: #fff;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: 0.25s;
 }
 
-.navLink:hover,
-.navLinkButton:hover {
-  color: var(--primary);
+.navLink:hover {
+  color: var(--accent);
 }
 
-.navLink::after,
-.navLinkButton::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--primary);
-  transition: width 0.3s ease;
-  border-radius: 2px;
-}
-
-.navLink:hover::after,
-.navLinkButton:hover::after {
-  width: 100%;
-}
-
+/* Right Section */
 .actions {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
+/* Get App Button */
 .downloadBtn {
-  display: inline-flex;
+  height: 42px;
+
+  padding: 0 22px;
+
+  border-radius: 999px;
+
+  background: #ffd166;
+  color: #111;
+
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  background: var(--accent);
-  color: var(--bg-dark);
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(255, 209, 102, 0.32);
+  gap: 8px;
+
+  text-decoration: none;
+
+  font-weight: 700;
+  font-size: 14px;
+
+  box-shadow: 0 4px 15px rgba(255, 209, 102, 0.3);
+
+  transition: all 0.25s ease;
 }
 
 .downloadBtn:hover {
-  background: var(--accent-strong);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(255, 183, 3, 0.4);
+  transform: translateY(-2px);
 }
 
-.hamburger {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--text-secondary);
-  transition: color 0.2s ease;
-  padding: 8px;
-  cursor: pointer;
-}
-
-.hamburger:hover {
-  color: var(--primary);
-}
-
-.overlay {
-  display: none;
-}
-.loginbtn{
-display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  background: var(--primary);
-  color: #ffffff;
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(252, 252, 252, 0.32);
-}
-
-.loginbtn:hover {
-  background:  var( --accent);
-   color: #000;
-}
-
-/* Google-style signed-in chip: circular avatar button */
+/* Profile Button */
 .profileAvatarButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  transition: all 0.2s ease;
-  overflow: hidden;
-  text-decoration: none;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.profileAvatarButton:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(0, 212, 255, 0.3);
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
-  transform: scale(1.04);
-}
-
-.profileAvatarWrap {
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  width: 40px;
-  height: 40px;
-  background: rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .profileAvatar {
-  width: 100%;
-  height: 100%;
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
   object-fit: cover;
-  display: block;
+
+  border: 2px solid rgba(255, 255, 255, .15);
 }
 
 .profileInitialsCircle {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
+
   border-radius: 50%;
+
+  background: #ff5a1f;
+  color: white;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #7c3aed 0%, #3a86ff 100%);
-  color: #ffffff;
+
   font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-@media (max-width: 768px) {
-  .nav {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 260px;
-    min-height: 100vh;
-    min-height: 100dvh;
-    max-height: 100dvh;
-    overflow-y: auto;
-    background: var(--bg-dark);
-    flex-direction: column;
-    padding: 80px 24px 24px;
-    gap: 24px;
-    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.4);
-    z-index: 99;
-    border-left: 1px solid var(--border);
-  }
-
-  .nav.navOpen {
-    right: 0;
-  }
-
-  .hamburger {
-    display: flex;
-    z-index: 101;
-  }
-
-  .overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(2px);
-    z-index: 98;
-  }
-
-  .downloadBtn {
-    padding: 8px 16px;
-    font-size: 0.813rem;
-  }
-
-  .logoImage {
-    width: 56px;
-    height: 56px;
-  }
-  .loginbtn{
-    padding: 8px 16px;
-    font-size: 0.813rem;
-  }
-
-  .profileAvatarButton {
-    width: 34px;
-    height: 34px;
-  }
-
-  .profileAvatarWrap,
-  .profileAvatar,
-  .profileInitialsCircle {
-    width: 34px;
-    height: 34px;
-  }
-
-  .profileInitialsCircle {
-    font-size: 0.75rem;
-  }
+  font-size: 15px;
 }

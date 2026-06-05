@@ -1,0 +1,191 @@
+/* ==========================================================================
+   1. GLOBAL SYSTEM MECHANICAL ALIGNMENT (Elite Mint Theme Updates)
+   ========================================================================== */
+
+:global(.dashboard) {
+    display: flex;
+    background-color: var(--bg-dark);
+    /* Pure dark cyber deck slate */
+    min-height: 100vh;
+    font-family: var(--font);
+    overflow-x: hidden;
+}
+
+:global(.main) {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: var(--hmax-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* 3-Column Tactical Framework Grid */
+:global(.content-grid) {
+    display: grid;
+    grid-template-columns: 310px 1fr 340px;
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+}
+
+:global(.left-panel),
+:global(.right-panel) {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ==========================================================================
+   2. ELITE COMPONENT THEMING (Mechanical Tech Updates)
+   ========================================================================== */
+
+/* Header & Containers with Cyber Tech Borders */
+.matchHeader {
+    background: linear-gradient(145deg, #0f1626, #131b2e);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    /* Subtle Mint Glow Line */
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.05);
+}
+
+.liveTag {
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+    /* Mint to Cyan Gradient */
+    color: #ffffff;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+/* Countdown Node Glow */
+.countdown {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #10b981;
+    /* Mint Green Core */
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+/* Custom Combat Sector Selectors List */
+.sectorButton {
+    position: relative;
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: var(--text-muted) !important;
+    padding: 12px 16px !important;
+    border-radius: 6px !important;
+    cursor: pointer;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.sectorButton:hover {
+    color: #ffffff !important;
+    border-color: rgba(16, 185, 129, 0.5) !important;
+    background: rgba(16, 185, 129, 0.08) !important;
+    padding-left: 22px !important;
+}
+
+/* Active Sector with Laser Side Accent Indicator */
+.sectorButton[style*="var(--primary)"] {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), rgba(15, 23, 42, 0.8)) !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #10b981, 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+/* AMMO NODE MATRIX ENGINE */
+.ammoContainer {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Base Ammo Cell Item (Metallic Matte Texture) */
+.ammoContainer button {
+    background: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #9ca3af !important;
+    padding: 10px 0 !important;
+    border-radius: 6px !important;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    font-family: 'Courier New', Courier, monospace;
+    /* Industrial look */
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+/* Selected Active Question Core Element */
+.ammoContainer button[style*="2px solid var(--accent-strong)"] {
+    border: 2px solid #10b981 !important;
+    background: #10b981 !important;
+    color: #0b0f19 !important;
+    box-shadow: 0 0 12px #10b981 !important;
+}
+
+/* Color Mapped Status Micro Adjustments */
+.ammoContainer button[style*="var(--success)"] {
+    background: rgba(16, 185, 129, 0.2) !important;
+    border-color: #10b981 !important;
+    color: #10b981 !important;
+}
+
+.ammoContainer button[style*="var(--error)"] {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: #ef4444 !important;
+    color: #f87171 !important;
+}
+
+.ammoContainer button[style*="var(--gradient)"] {
+    background: linear-gradient(135deg, rgba(106, 76, 147, 0.3), rgba(247, 127, 0, 0.3)) !important;
+    border-color: #f77f00 !important;
+    color: #ffedd5 !important;
+}
+
+/* Custom Mechanical Scrollbar track */
+.ammoContainer::-webkit-scrollbar {
+    width: 4px;
+}
+
+.ammoContainer::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.ammoContainer::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.3);
+    border-radius: var(--radius-full);
+}
+
+/* Bottom Launcher Button Glow rules */
+:global(.bottom-row) button {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s;
+}
+
+:global(.bottom-row) button:hover {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+    transform: translateY(-1px);
+}

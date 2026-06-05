@@ -1,0 +1,88 @@
+.battlePass {
+    background: rgba(9, 21, 54, 0.6);
+    border: 1px solid rgba(58, 134, 255, 0.15);
+    border-radius: 20px;
+    padding: 3.5rem;
+    width: 100%;
+}
+
+.passContent {
+    max-width: 900px;
+}
+
+.passTag {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: #3a86ff;
+    margin-bottom: 0.8rem;
+}
+
+.battlePass h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.battlePass p {
+    color: #798cb9;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.progressContainer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress {
+    flex: 1;
+    height: 10px;
+    background: #040d21;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progressFill {
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            #3a86ff,
+            #ffd166);
+}
+
+.progressPercent {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .battlePass {
+        padding: 2.5rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .battlePass {
+        padding: 2rem 1.5rem;
+    }
+
+    .battlePass h2 {
+        font-size: 1.5rem;
+    }
+
+    .progressContainer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .progressPercent {
+        text-align: center;
+    }
+}

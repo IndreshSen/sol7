@@ -1,0 +1,127 @@
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-dark);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Main Grid */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* Center */
+.centerPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.centerPanel>* {
+  width: 100%;
+  min-height: 350px;
+}
+
+/* Right */
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rightPanel>* {
+  width: 100%;
+}
+
+/* Bottom */
+.bottomPanel {
+  grid-column: 1 / -1;
+
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: 24px;
+}
+
+/* Shared Card Style */
+.centerPanel>*,
+.rightPanel>* {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.centerPanel>*:hover,
+.rightPanel>*:hover,
+.bottomPanel>*:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Right Panel Heights */
+.rightPanel> :nth-child(1) {
+  min-height: 280px;
+}
+
+.rightPanel> :nth-child(2) {
+  min-height: 180px;
+}
+
+.rightPanel> :nth-child(3) {
+  min-height: 220px;
+}
+
+/* Bottom */
+.bottomPanel> :first-child {
+  min-height: 90px;
+}
+
+.bottomPanel> :last-child {
+  min-height: 90px;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomPanel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .main {
+    padding: 12px;
+  }
+
+  .contentGrid {
+    gap: 16px;
+  }
+
+  .rightPanel {
+    gap: 16px;
+  }
+
+  .bottomPanel {
+    gap: 16px;
+  }
+
+  .centerPanel>* {
+    min-height: 250px;
+  }
+}

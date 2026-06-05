@@ -1,0 +1,192 @@
+/* SubjectArena.module.css */
+
+.arena {
+    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ── Header ── */
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.top h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin: 0;
+}
+
+.top span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    padding: 3px 12px;
+}
+
+/* ── Step 1 Map Grid ── */
+.mapGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.mapCard {
+    position: relative;
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 120px;
+}
+
+.mapCard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(58, 134, 255, 0.35);
+}
+
+.activeCard {
+    border-width: 1.5px;
+}
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+}
+
+.examIcon {
+    font-size: 26px;
+}
+
+.selectedBadge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary);
+    background: rgba(58, 134, 255, 0.12);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+}
+
+.mapCard h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-white);
+    margin: 0;
+}
+
+.tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ── Step 2 Topic Section ── */
+.stepSection {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stepHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.stepNum {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    background: rgba(58, 134, 255, 0.12);
+    border: 1px solid rgba(58, 134, 255, 0.25);
+    border-radius: var(--radius-full);
+    padding: 2px 10px;
+    letter-spacing: 1px;
+}
+
+.stepHeader h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stepBadge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-white);
+    background: rgba(58, 134, 255, 0.15);
+    border: 1px solid rgba(58, 134, 255, 0.3);
+    border-radius: var(--radius-full);
+    padding: 2px 10px;
+}
+
+.topicRow {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.topicBtn {
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.topicBtn:hover {
+    border-color: rgba(58, 134, 255, 0.4);
+    color: var(--text-white);
+}
+
+.activeTopic {
+    border-color: var(--primary);
+    background: rgba(58, 134, 255, 0.12);
+    color: var(--primary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .mapGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

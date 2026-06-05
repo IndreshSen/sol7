@@ -1,0 +1,90 @@
+.battleModes {
+    width: 100%;
+}
+
+.sectionTitle {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 2rem;
+}
+
+.modeGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.modeCard {
+    background: rgba(9, 21, 54, 0.6);
+    border: 1px solid rgba(58, 134, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.modeCard:hover {
+    border-color: rgba(58, 134, 255, 0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(58, 134, 255, 0.15);
+}
+
+.modeIcon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.modeCard h3 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+}
+
+.modeCard p {
+    color: #798cb9;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    flex-grow: 1;
+    margin-bottom: 2rem;
+}
+
+.modeEnterBtn {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 8px;
+    border: 1px solid rgba(58, 134, 255, 0.2);
+    background: rgba(58, 134, 255, 0.06);
+    color: #8fa0dd;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+.modeEnterBtn:hover {
+    background: #3a86ff;
+    color: #ffffff;
+    border-color: #3a86ff;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+    .modeGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .modeGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .sectionTitle {
+        text-align: center;
+        font-size: 1.2rem;
+    }
+}

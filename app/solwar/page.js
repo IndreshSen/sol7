@@ -1,59 +1,49 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-
-import DashboardSidebar from "@/components/DashboardSidebar";
-import SquadSection from "@/components/DashboardComp/SquadSection/SquadSection";
 import HeroSection from "@/components/SolWarComp/HeroSection/HeroSection";
-import MatchPanel from "@/components/SolWarComp/MatchPanel/MatchPanel";
-import ModeSection from "@/components/SolWarComp/ModeSection/ModeSection";
-
-import { modes } from "@/components/SolWarComp/data/modes";
+import StatsSection from "@/components/SolWarComp/StatsSection/StatsSection";
+import BattleModes from "@/components/SolWarComp/BattleMode/BattleMode";
+import AgentCard from "@/components/DashboardComp/AgentCard/AgentCard";
+import BattleButton from "@/components/DashboardComp/BattleButton/BattleButton";
+import BattlePass from "@/components/SolWarComp/BattlePass/BattlePass";
+import CTASection from "@/components/SolWarComp/CTA/CTASection";
 
 import styles from "./Solwar.module.css";
 
-export default function SolwarPage() {
-  const router = useRouter();
-
-  const [selectedMode, setSelectedMode] =
-    useState("Solo 1v1");
-
-  const [searching, setSearching] =
-    useState(false);
-
-  const handleSearch = () => {
-    setSearching(true);
-
-    setTimeout(() => {
-      router.push(
-        `/solwar/matchmaking?mode=${encodeURIComponent(
-          selectedMode
-        )}`
-      );
-    }, 2000);
-  };
-
+export default function SolWarPage() {
   return (
-    <div className={styles.layout}>
-      <DashboardSidebar active="solwar" />
+    <div className={styles.solwarPage}>
 
-      <main className={styles.main}>
+      <section className={styles.heroSection}>
         <HeroSection />
+      </section>
 
-        <ModeSection
-          modes={modes}
-          selectedMode={selectedMode}
-          setSelectedMode={setSelectedMode}
-        />
-        <SquadSection />
-        <MatchPanel
-          searching={searching}
-          selectedMode={selectedMode}
-          handleSearch={handleSearch}
-        />
+      <section className={styles.statsSection}>
+        <StatsSection />
+      </section>
 
-      </main>
+      <section className={styles.agentSection}>
+        <AgentCard />
+      </section>
+
+      <section className={styles.battleButtonSection}>
+        <BattleButton>
+          START SOL WAR
+        </BattleButton>
+      </section>
+
+      <section className={styles.battleModesSection}>
+        <BattleModes />
+      </section>
+
+      <section className={styles.battlePassSection}>
+        <BattlePass />
+      </section>
+
+      <section className={styles.ctaSection}>
+        <CTASection />
+      </section>
+
     </div>
   );
 }

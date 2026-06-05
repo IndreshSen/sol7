@@ -154,15 +154,15 @@ export default function DashboardSidebar({ active }) {
               <span>Sol War</span>
             </button>
 
-            <button
+            {/* <button
               className={`${styles.menuItem} ${currentActive === "battleground" ? styles.active : ""}`}
               type="button"
               onClick={() => router.push("/battleground")}
             >
               <Gamepad2 size={18} />
               <span>Battleground</span>
-            </button>
-
+            </button> */}
+            {/* 
             <button
               className={`${styles.menuItem} ${currentActive === "quiz" ? styles.active : ""}`}
               type="button"
@@ -170,7 +170,7 @@ export default function DashboardSidebar({ active }) {
             >
               <ClipboardList size={18} />
               <span>Quiz</span>
-            </button>
+            </button> */}
 
             <button
               className={`${styles.menuItem} ${currentActive === "doubt" ? styles.active : ""}`}
@@ -246,23 +246,23 @@ export default function DashboardSidebar({ active }) {
           <span>Sol War</span>
         </button>
 
-        <button
+        {/* <button
           className={`${styles.mobileBottomNavItem} ${currentActive === "quiz" ? styles.active : ""}`}
           onClick={() => router.push("/quiz")}
           type="button"
         >
           <ClipboardList size={18} />
           <span>Quiz</span>
-        </button>
+        </button> */}
 
-        <button
+        {/* <button
           className={`${styles.mobileBottomNavItem} ${currentActive === "battleground" ? styles.active : ""}`}
           onClick={() => router.push("/battleground")}
           type="button"
         >
           <Gamepad2 size={18} />
           <span>Battle</span>
-        </button>
+        </button> */}
 
         <button
           className={`${styles.mobileBottomNavItem} ${currentActive === "testseries" ? styles.active : ""}`}

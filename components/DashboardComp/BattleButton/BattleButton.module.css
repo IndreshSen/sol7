@@ -1,56 +1,60 @@
-/* BattleButton.module.css */
-
 .startButton {
-    position: relative;
-    z-index: 2;
-
     width: 100%;
-    min-height: 220px;
+    min-height: 90px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    padding: 18px 24px;
+
     text-decoration: none;
 
-    border-radius: 24px;
+    background: var(--gradient);
+    color: var(--text-white);
 
-    background: linear-gradient(135deg,
-            #ffb800,
-            #ffd700);
+    border: 1px solid transparent;
+    border-radius: var(--radius-xl);
 
-    color: #111;
-
-    font-size: 48px;
+    font-size: 1rem;
     font-weight: 900;
-    letter-spacing: 4px;
-
+    letter-spacing: 2px;
     text-transform: uppercase;
 
-    font-family: var(--font);
+    cursor: pointer;
 
-    box-shadow:
-        0 15px 40px rgba(255, 184, 0, 0.35),
-        0 0 30px rgba(255, 184, 0, 0.25);
-
+    box-shadow: var(--shadow-lg);
     transition: all 0.3s ease;
 }
 
 .startButton:hover {
-    transform: translateY(-6px) scale(1.02);
-
-    box-shadow:
-        0 20px 50px rgba(255, 184, 0, 0.5),
-        0 0 50px rgba(255, 184, 0, 0.4);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
 }
 
 .startButton:active {
     transform: scale(0.98);
 }
 
+.startButton:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .startButton {
+        min-height: 80px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Mobile */
 @media (max-width: 768px) {
     .startButton {
-        min-height: 160px;
-        font-size: 34px;
+        min-height: 70px;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        padding: 16px;
     }
 }

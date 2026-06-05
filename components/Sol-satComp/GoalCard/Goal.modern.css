@@ -1,0 +1,163 @@
+/* ==========================================================================
+   SOL7 Premium Layout - GoalCard & Grid Styles
+   ========================================================================== */
+
+/* ── 1. Exams Grid Layout (Strictly Side-by-Side) ── */
+.exam-cards-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 32px;
+    /* कार्ड्स के बीच का प्रीमियम गैप */
+    width: 100%;
+    margin-bottom: 56px;
+    /* Quick Actions से परफेक्ट दूरी */
+    box-sizing: border-box;
+}
+
+/* दोनों कार्ड्स को लेफ्ट और राइट में बराबर 50% जगह देना */
+.exam-cards-grid>.exam-card,
+.exam-cards-grid>div {
+    flex: 1 1 50% !important;
+    max-width: calc(50% - 16px) !important;
+    width: 50% !important;
+    box-sizing: border-box;
+}
+
+/* ── 2. Card Premium Structural Styles ── */
+.exam-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 28px;
+    border-radius: 16px;
+    /* जैसा डिज़ाइन में स्मूद कर्व है */
+    background: rgba(255, 255, 255, 0.03);
+    /* फ्रॉस्टेड ट्रांसपेरेंट लुक */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.exam-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* लेफ्ट साइड का कंटेंट ब्लॉक */
+.card-content-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* आइकॉन बॉक्स - डिज़ाइन के अनुसार थिक बॉर्डर्स और कलर्स */
+.icon-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.exam-card:hover .icon-box {
+    transform: scale(1.05);
+}
+
+.card-svg-icon {
+    width: 28px;
+    height: 28px;
+}
+
+/* टेक्स्ट अलाइनमेंट */
+.card-text-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.exam-title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.exam-subtext {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* राइट साइड का छोटा एरो इंडिकेटर (>) */
+.arrow-indicator {
+    font-size: 1.25rem;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+}
+
+.exam-card:hover .arrow-indicator {
+    transform: translateX(6px);
+}
+
+/* ── 3. Theme Specific Config (Pink & Blue) ── */
+
+/* NEET Card Themes (Pink) */
+.neet-card {
+    border-color: rgba(236, 72, 153, 0.25);
+}
+
+.neet-card:hover {
+    border-color: rgba(236, 72, 153, 0.6);
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.15);
+}
+
+.neet-icon {
+    background: rgba(236, 72, 153, 0.15);
+    border: 1px solid rgba(236, 72, 153, 0.3);
+    color: #f472b6;
+}
+
+.text-pink {
+    color: #f472b6;
+}
+
+/* JEE Card Themes (Blue) */
+.jee-card {
+    border-color: rgba(58, 134, 255, 0.25);
+}
+
+.jee-card:hover {
+    border-color: rgba(58, 134, 255, 0.6);
+    box-shadow: 0 0 30px rgba(58, 134, 255, 0.15);
+}
+
+.jee-icon {
+    background: rgba(58, 134, 255, 0.15);
+    border: 1px solid rgba(58, 134, 255, 0.3);
+    color: #3a86ff;
+}
+
+.text-blue {
+    color: #3a86ff;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* ── 4. Responsive Support ── */
+@media (max-width: 900px) {
+    .exam-cards-grid {
+        flex-direction: column !important;
+        gap: 20px;
+    }
+
+    .exam-cards-grid>.exam-card,
+    .exam-cards-grid>div {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}

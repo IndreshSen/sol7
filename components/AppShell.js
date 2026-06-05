@@ -1,26 +1,48 @@
-'use client';
+"use client";
 
-import { usePathname } from 'next/navigation';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { usePathname } from "next/navigation";
+
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import DashboardLayout from "@/components/Layout/MainLayout";
 
 export default function AppShell({ children }) {
   const pathname = usePathname();
-  
-  // Hide global Header/Footer for profile app areas.
-  const hideRoutes = ['/profile'];
-  const shouldHide = hideRoutes.some(
-    (route) => pathname === route || pathname.startsWith(route + '/')
+
+  const dashboardRoutes = [
+    "/dashboard",
+    "/solwar",
+    "/profile",
+    "/settings",
+    "/battleground",
+    "/quiz",
+    "/doubt",
+    "/testseries",
+    "/reel",
+  ];
+
+  const isDashboardRoute = dashboardRoutes.some(
+    (route) =>
+      pathname === route ||
+      pathname.startsWith(route + "/")
   );
 
-  if (shouldHide) {
-    return <>{children}</>;
+  if (isDashboardRoute) {
+    return (
+      <DashboardLayout>
+        {children}
+      </DashboardLayout>
+    );
   }
 
   return (
     <>
       <Header />
-      <main>{children}</main>
+
+      <main>
+        {children}
+      </main>
+
       <Footer />
     </>
   );

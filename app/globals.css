@@ -51,8 +51,9 @@
 
   --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --max-width: 1200px;
+  --max-width: 1400px;
   --header-height: 72px;
+  --sidebar-width: 260px;
 }
 
 /* ── Reset ── */
@@ -81,7 +82,6 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
-  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -568,56 +568,4 @@ h4 {
   display: none;
 }
 
-/* ================= SCROLL FIXES ================= */
-
-html,
-body {
-  max-width: 100%;
-}
-
-body {
-  position: static;
-}
-
-.dashboard,
-.quiz-dashboard,
-.marketplace,
-.app {
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-}
-
-.main,
-.main-content {
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-@media (max-width: 768px) {
-
-  html,
-  body {
-    height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-    touch-action: pan-y;
-  }
-
-  .dashboard,
-  .quiz-dashboard,
-  .marketplace,
-  .app {
-    min-height: 100dvh;
-    overflow-x: hidden;
-    overflow-y: visible;
-  }
-
-  .main,
-  .main-content {
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-}
+/* Removed conflicting scroll fixes */

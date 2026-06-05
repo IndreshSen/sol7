@@ -1,5 +1,4 @@
 import "./testseries.css";
-import DashboardSidebar from "@/components/DashboardSidebar";
 import SearchField from "@/components/s/SearchField/SearchField";
 
 import {
@@ -16,7 +15,6 @@ import {
 export default function Marketplace() {
   return (
     <div className="marketplace">
-      <DashboardSidebar />
 
       <main className="main">
         {/* TOPBAR */}
