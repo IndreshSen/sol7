@@ -225,63 +225,6 @@ export default function DashboardSidebar({ active }) {
           </button>
         </div>
       </aside>
-
-      {/* Mobile Bottom Navigation Bar */}
-      <nav className={styles.mobileBottomNav}>
-        <button
-          className={`${styles.mobileBottomNavItem} ${currentActive === "dashboard" ? styles.active : ""}`}
-          onClick={() => router.push("/dashboard")}
-          type="button"
-        >
-          <LayoutDashboard size={18} />
-          <span>Home</span>
-        </button>
-
-        <button
-          className={`${styles.mobileBottomNavItem} ${currentActive === "solwar" ? styles.active : ""}`}
-          onClick={() => router.push("/solwar")}
-          type="button"
-        >
-          <Swords size={18} />
-          <span>Sol War</span>
-        </button>
-
-        {/* <button
-          className={`${styles.mobileBottomNavItem} ${currentActive === "quiz" ? styles.active : ""}`}
-          onClick={() => router.push("/quiz")}
-          type="button"
-        >
-          <ClipboardList size={18} />
-          <span>Quiz</span>
-        </button> */}
-
-        {/* <button
-          className={`${styles.mobileBottomNavItem} ${currentActive === "battleground" ? styles.active : ""}`}
-          onClick={() => router.push("/battleground")}
-          type="button"
-        >
-          <Gamepad2 size={18} />
-          <span>Battle</span>
-        </button> */}
-
-        <button
-          className={`${styles.mobileBottomNavItem} ${currentActive === "testseries" ? styles.active : ""}`}
-          onClick={() => router.push("/testseries")}
-          type="button"
-        >
-          <FileText size={18} />
-          <span>Tests</span>
-        </button>
-
-        <button
-          className={`${styles.mobileBottomNavItem} ${currentActive === "reel" ? styles.active : ""}`}
-          onClick={() => router.push("/reel")}
-          type="button"
-        >
-          <Clapperboard size={18} />
-          <span>Reels</span>
-        </button>
-      </nav>
     </>
   );
 }

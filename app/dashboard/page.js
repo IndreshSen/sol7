@@ -26,8 +26,9 @@ export default function DashboardPage() {
           </div>
 
           <div className={styles.bottomPanel}>
-            <BattleButton />
             <TeamCards />
+            <BattleButton />
+
           </div>
 
         </div>

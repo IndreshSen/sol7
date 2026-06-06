@@ -1,0 +1,27 @@
+.pa-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: none;
+    border: none;
+
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    margin-bottom: 20px;
+
+    transition: all .3s ease;
+}
+
+.pa-back:hover {
+    color: var(--accent);
+    transform: translateX(-3px);
+}
+
+.pa-back svg {
+    width: 18px;
+    height: 18px;
+}

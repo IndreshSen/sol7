@@ -15,7 +15,7 @@ export default function TeamCards() {
                 </Link>
 
                 <Link
-                    href="/sol-sat"
+                    href="/sat"
                     className={`${styles.gameCard} ${styles.active}`}
                 >
                     <div className={styles.cardContent}>

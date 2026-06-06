@@ -1,22 +1,29 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   background: rgba(10, 31, 68, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  height: var(--header-height);
+  height: 72px; /* Fixed standard height */
 }
 
 .inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 3vw, 24px);
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
 }
 
 .logo {
@@ -27,29 +34,25 @@
 }
 
 .logoImage {
-  width: 64px;
-  height: 64px;
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
   object-fit: contain;
 }
 
 /* Navigation */
 .nav {
   flex: 1;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
-  gap: 40px;
+  gap: clamp(20px, 3vw, 40px);
 }
 
 .navLink {
   color: #fff;
   text-decoration: none;
-
   font-size: 15px;
   font-weight: 600;
-
   transition: 0.25s;
 }
 
@@ -57,35 +60,30 @@
   color: var(--accent);
 }
 
+.mobileNavHeader {
+  display: none;
+}
+
 /* Right Section */
 .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(8px, 2vw, 12px);
 }
 
-/* Get App Button */
 .downloadBtn {
   height: 42px;
-
   padding: 0 22px;
-
   border-radius: 999px;
-
   background: #ffd166;
   color: #111;
-
   display: flex;
   align-items: center;
   gap: 8px;
-
   text-decoration: none;
-
   font-weight: 700;
   font-size: 14px;
-
   box-shadow: 0 4px 15px rgba(255, 209, 102, 0.3);
-
   transition: all 0.25s ease;
 }
 
@@ -93,7 +91,6 @@
   transform: translateY(-2px);
 }
 
-/* Profile Button */
 .profileAvatarButton {
   display: flex;
   align-items: center;
@@ -103,26 +100,123 @@
 .profileAvatar {
   width: 42px;
   height: 42px;
-
   border-radius: 50%;
   object-fit: cover;
-
   border: 2px solid rgba(255, 255, 255, .15);
 }
 
 .profileInitialsCircle {
   width: 42px;
   height: 42px;
-
   border-radius: 50%;
-
   background: #ff5a1f;
   color: white;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-weight: 700;
   font-size: 15px;
+}
+
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.navOverlay {
+  display: none;
+}
+
+/* Tablet & Mobile Breakpoints */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    margin-right: -8px; /* Optical alignment */
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--bg-card);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 0;
+    gap: 0;
+    transition: right 0.3s ease-in-out;
+    z-index: 2000;
+    border-left: 1px solid var(--border);
+    box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+  }
+
+  .navOpen {
+    right: 0;
+  }
+
+  .navOverlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1999;
+  }
+
+  .mobileNavHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 72px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .mobileNavTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .closeMenuBtn {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: -10px;
+  }
+
+  .navLink {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .navLink:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .downloadBtn {
+    display: none; /* Hide download button on mobile to save space, or move it to menu */
+  }
 }

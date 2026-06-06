@@ -1,13 +1,10 @@
 import React from "react";
-import DashboardSidebar from "@/components/DashboardSidebar";
 import "./battleground.css";
 
 const SolarisHub = () => {
   return (
     <div className="app">
-    <DashboardSidebar active="battleground" />
-    
-      {/* Sidebar */}
+      {/* Sidebar removed */}
       {/* <aside className="sidebar">
         <h1 className="logo">SOLARIS HUB</h1>
 

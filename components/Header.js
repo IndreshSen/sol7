@@ -77,21 +77,31 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.logo} onClick={() => setMenuOpen(false)}>
-          <Image
-            src="/sol7/logo_sol7.webp"
-            alt="SOL7"
-            width={64}
-            height={64}
-            priority
-            className={styles.logoImage}
-          />
-        </Link>
+        <div className={styles.leftSection}>
+          <Link href="/" className={styles.logo} onClick={() => setMenuOpen(false)}>
+            <Image
+              src="/sol7/logo_sol7.webp"
+              alt="SOL7"
+              width={64}
+              height={64}
+              priority
+              className={styles.logoImage}
+            />
+          </Link>
+        </div>
 
-        {/* Sidebar overlay */}
-        {menuOpen && <div className={styles.overlay} onClick={() => setMenuOpen(false)} />}
+        {/* Navigation Overlay */}
+        {menuOpen && <div className={styles.navOverlay} onClick={() => setMenuOpen(false)} />}
 
         <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
+          <div className={styles.mobileNavHeader}>
+            <span className={styles.mobileNavTitle}>Menu</span>
+            <button className={styles.closeMenuBtn} onClick={() => setMenuOpen(false)}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
           <Link href="/" className={styles.navLink} onClick={() => setMenuOpen(false)}>Home</Link>
           <Link href="/community" className={styles.navLink} onClick={() => setMenuOpen(false)}>Community</Link>
           <Link href="/teachers" className={styles.navLink} onClick={() => setMenuOpen(false)}>Teachers</Link>

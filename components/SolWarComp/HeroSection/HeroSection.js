@@ -1,28 +1,28 @@
+"use client";
+
 import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
-    return (
-        <section className={styles.hero}>
-            <div className={styles.heroIcon}>⚔️</div>
+  return (
+    <section className={styles.hero}>
+      <div className={styles.heroIcon}>⚔️</div>
 
-            <p className={styles.heroTag}>REAL-TIME 1V1 QUIZ CLASH</p>
+      <p className={styles.heroTag}>
+        REAL-TIME 1V1 QUIZ CLASH
+      </p>
 
-            <h1 className={styles.heroTitle}>
-                CONQUER THE
-                <span> QUIZ ARENA</span>
-            </h1>
+      <h1 className={styles.heroTitle}>
+        CONQUER THE
+        <span> QUIZ ARENA</span>
+      </h1>
 
-            <p className={styles.heroDesc}>
-                Clash with players, answer fast, secure correct streaks and
-                claim the total coin pot.
-            </p>
+      <p className={styles.heroDesc}>
+        Challenge skilled opponents, answer questions faster,
+        build powerful win streaks, and dominate the Sol War arena.
+        Every battle is a chance to earn rewards and climb the ranks.
+      </p>
 
-            <div className={styles.heroBtns}>
-                <button className={styles.primaryBtn}>START BATTLING</button>
-                <button className={styles.secondaryBtn}>
-                    VIEW LEADERBOARDS
-                </button>
-            </div>
-        </section>
-    );
+
+    </section>
+  );
 }

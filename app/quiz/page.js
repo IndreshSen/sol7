@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import DashboardSidebar from "@/components/DashboardSidebar";
 import SearchField from "@/components/s/SearchField/SearchField";
 
 import "./quiz.css";
@@ -12,9 +11,6 @@ export default function QuizPage() {
 
   return (
     <div className="dashboard">
-      {/* Reuse DashboardSidebar so navigation works and looks consistent! */}
-      <DashboardSidebar active="quiz" />
-
       <main className="main">
         {/* TOPBAR */}
         <div className="topbar">

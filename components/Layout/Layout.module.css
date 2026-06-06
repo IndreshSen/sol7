@@ -10,7 +10,7 @@
   top: 0;
   left: 0;
 
-  width: 240px;
+  width: 260px;
   height: 100vh;
 
   z-index: 1000;
@@ -19,8 +19,8 @@
 
 /* Main Area */
 .mainWrapper {
-  margin-left: 240px;
-  width: calc(100% - 240px);
+  margin-left: 260px;
+  width: calc(100% - 260px);
 
   display: flex;
   flex-direction: column;
@@ -34,11 +34,6 @@
   right: 0;
   height: 72px;
   z-index: 1000;
-}
-
-.mainWrapper {
-  margin-left: 240px;
-  width: calc(100% - 240px);
 }
 
 .mainContent {
@@ -62,16 +57,18 @@
 /* Mobile */
 @media (max-width: 768px) {
   .sidebar {
-    width: 80px;
+    display: none;
   }
 
   .mainWrapper {
-    margin-left: 80px;
-    width: calc(100% - 80px);
+    margin-left: 0;
+    width: 100%;
+    /* Bottom padding for MobileBottomNav */
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0));
   }
 
   .headerWrapper {
-    left: 80px;
+    left: 0;
   }
 
   .contentContainer {

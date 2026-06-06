@@ -1,0 +1,110 @@
+.pa-topic-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: clamp(12px, 2vw, 16px);
+    margin-bottom: clamp(10px, 1.5vw, 12px);
+
+    transition: all 0.3s ease;
+}
+
+.pa-topic-card:hover {
+    border-color: var(--accent);
+}
+
+.pa-topic-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pa-topic-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.pa-topic-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pa-topic-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.pa-topic-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.pa-play-btn {
+    border: none;
+    border-radius: 10px;
+
+    padding: clamp(8px, 1.5vw, 10px) clamp(14px, 2vw, 18px);
+    min-height: 44px; /* Ensure Apple's 44x44 minimum touch target */
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    color: #111827;
+
+    transition: 0.3s ease;
+}
+
+.pa-play-btn:hover {
+    transform: scale(1.05);
+}
+
+.pa-view-topics {
+    width: 100%;
+    margin-top: clamp(8px, 1.5vw, 12px);
+    padding-top: clamp(8px, 1.5vw, 10px);
+    min-height: 44px; /* Ensure 44x44 minimum touch target */
+
+    border: none;
+    border-top: 1px solid var(--border);
+
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pa-topics-list {
+    margin-top: 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pa-topic-pill {
+    padding: 6px 12px;
+
+    border-radius: 999px;
+    border: 1px solid;
+
+    font-size: 12px;
+    font-weight: 600;
+}

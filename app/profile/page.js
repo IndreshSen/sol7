@@ -10,7 +10,6 @@ import styles from './page.module.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getStoredUserId } from '@/lib/userApi';
-import DashboardSidebar from '@/components/DashboardSidebar';
 
 
 // SVG Icons as components for cleaner markup
@@ -236,7 +235,6 @@ export default function ProfilePage() {
     <>
       <Header />
       <div className={styles.profileDashboard}>
-        <DashboardSidebar active="profile" />
         <main className={styles.profileMain}>
           <div className={styles.layout}>
             <div className={styles.mainContent}>

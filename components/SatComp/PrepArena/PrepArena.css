@@ -1,0 +1,122 @@
+.pa-root {
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    font-family: var(--font);
+    
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: clamp(12px, 2vw, 16px);
+    
+    height: 100%;
+    /* Let the browser handle scroll unless on large desktop */
+}
+
+.pa-header {
+    height: clamp(60px, 6vw, 72px);
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 16px);
+
+    padding: 0 clamp(16px, 3vw, 24px);
+
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--border);
+    border-radius: clamp(12px, 2vw, 16px) clamp(12px, 2vw, 16px) 0 0;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.pa-logo-box {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.pa-brand {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.pa-brand span {
+    color: var(--accent);
+}
+
+.pa-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+}
+
+.pa-content {
+    flex: 1;
+    padding: clamp(16px, 3vw, 32px) clamp(16px, 3vw, 24px);
+    max-width: 100%;
+}
+
+.pa-page-heading {
+    margin-bottom: clamp(16px, 3vw, 24px);
+}
+
+.pa-title {
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.pa-title-accent {
+    color: var(--accent);
+}
+
+.pa-sub {
+    margin-top: clamp(4px, 1vw, 8px);
+    color: var(--text-muted);
+    font-size: clamp(13px, 1.5vw, 14px);
+}
+
+.pa-subj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(12px, 2vw, 16px);
+}
+
+.pa-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.bc-link {
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.bc-link:hover {
+    color: var(--accent);
+}
+
+.bc-cur {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bc-sep {
+    color: var(--border);
+}

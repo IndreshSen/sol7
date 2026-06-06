@@ -1,0 +1,64 @@
+.pa-sel-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 16px);
+
+    padding: clamp(14px, 2vw, 18px);
+    margin-bottom: clamp(10px, 1.5vw, 14px);
+
+    border: 1px solid var(--border);
+    border-radius: clamp(12px, 2vw, 16px);
+
+    background: var(--bg-card);
+
+    cursor: pointer;
+    text-align: left;
+
+    transition: all 0.3s ease;
+}
+
+.pa-sel-card:hover {
+    transform: translateY(-3px);
+}
+
+.pa-sel-icon {
+    width: clamp(44px, 4vw, 52px);
+    height: clamp(44px, 4vw, 52px);
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.pa-sel-icon-text {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.pa-sel-text {
+    flex: 1;
+}
+
+.pa-sel-label {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pa-sel-sub {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.pa-sel-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}

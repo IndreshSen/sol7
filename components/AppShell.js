@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DashboardLayout from "@/components/Layout/MainLayout";
@@ -19,6 +18,7 @@ export default function AppShell({ children }) {
     "/doubt",
     "/testseries",
     "/reel",
+    "/sat"
   ];
 
   const isDashboardRoute = dashboardRoutes.some(
@@ -38,11 +38,7 @@ export default function AppShell({ children }) {
   return (
     <>
       <Header />
-
-      <main>
-        {children}
-      </main>
-
+      <main>{children}</main>
       <Footer />
     </>
   );
