@@ -1,101 +1,621 @@
-.questionCard {
+/* ============================================================
+   SOL7 CBT EXAM ARENA — QuestionCard
+   ============================================================ */
+
+/* ── Exam Container ── */
+.examArena {
     width: 100%;
-    max-width: 900px;
-
-    margin: 0 auto;
-
-    padding: 24px;
-
     display: flex;
     flex-direction: column;
-
-    gap: 20px;
+    gap: 0;
+    animation: fadeIn 0.35s ease;
 }
 
-.questionBox {
-    padding: 24px;
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ── Header Bar ── */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 16px 20px;
 
     background: var(--bg-card);
-
     border: 1px solid var(--border);
-
-    border-radius: 24px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    backdrop-filter: blur(14px);
 }
 
-.label {
-    display: block;
-
-    margin-bottom: 12px;
-
-    color: var(--primary);
-
-    font-size: 12px;
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-.question {
-    color: var(--text-white);
-
-    line-height: 1.5;
-
-    font-size: 1.8rem;
-}
-
-.options {
+.headerLeft {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
+.questionNum {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-white);
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badgeSubject {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.badgeEasy {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--success);
+}
+
+.badgeMedium {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.badgeHard {
+    background: rgba(239, 68, 68, 0.14);
+    color: var(--error);
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
     gap: 16px;
 }
 
-.option {
+.marksBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.markPositive {
+    color: var(--success);
+}
+
+.markNegative {
+    color: var(--error);
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 14px;
+
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: var(--radius-full);
+
+    color: var(--error);
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.timerIcon {
+    font-size: 1rem;
+}
+
+/* ── Progress Bar ── */
+.progressSection {
+    padding: 0 20px;
+    background: var(--bg-card);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+}
+
+.progressTrack {
     width: 100%;
+    height: 4px;
+    background: var(--border-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
 
-    padding: 20px;
+.progressFill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: var(--radius-full);
+    transition: width 0.4s ease;
+}
 
-    text-align: left;
+.progressMeta {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+}
+
+/* ── Main Body ── */
+.body {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 0;
+
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
 
     background: var(--bg-card);
+    backdrop-filter: blur(14px);
 
-    border: 1px solid var(--border);
+    min-height: 420px;
+}
 
-    border-radius: 20px;
+/* ── Question Panel (Left) ── */
+.questionPanel {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 
+    border-right: 1px solid var(--border);
+}
+
+.questionLabel {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.questionText {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.7;
     color: var(--text-white);
+}
+
+/* ── Options ── */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 16px 18px;
+    text-align: left;
+
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
 
     cursor: pointer;
-
-    transition: .3s;
+    transition: all 0.25s ease;
 }
 
 .option:hover {
-    border-color: var(--primary);
+    background: rgba(58, 134, 255, 0.06);
+    border-color: rgba(58, 134, 255, 0.3);
+    color: var(--text-white);
+    transform: translateX(4px);
 }
 
-.submitBtn {
-    height: 60px;
+.optionSelected {
+    composes: option;
+    background: rgba(58, 134, 255, 0.12);
+    border-color: var(--primary);
+    color: var(--text-white);
+    box-shadow: 0 0 0 1px rgba(58, 134, 255, 0.2), 0 4px 20px rgba(58, 134, 255, 0.1);
+}
 
+.optionSelected:hover {
+    transform: none;
+}
+
+.optionIndicator {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 2px solid var(--border);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-muted);
+
+    transition: all 0.25s ease;
+}
+
+.optionSelected .optionIndicator {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 0 12px rgba(58, 134, 255, 0.4);
+}
+
+.optionText {
+    flex: 1;
+}
+
+/* ── Navigator Panel (Right Sidebar) ── */
+.navigator {
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    background: rgba(10, 31, 68, 0.4);
+}
+
+.navTitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.navGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.navBtn {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.navBtn:hover {
+    border-color: var(--primary);
+    color: var(--text-white);
+}
+
+.navCurrent {
+    composes: navBtn;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 0 10px rgba(58, 134, 255, 0.35);
+}
+
+.navAnswered {
+    composes: navBtn;
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.5);
+    color: var(--success);
+}
+
+.navNotAnswered {
+    composes: navBtn;
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: var(--error);
+}
+
+.navReview {
+    composes: navBtn;
+    background: rgba(255, 209, 102, 0.15);
+    border-color: rgba(255, 209, 102, 0.45);
+    color: var(--accent);
+}
+
+/* Navigator Legend */
+.navLegend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.legendDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.dotCurrent {
+    background: var(--primary);
+}
+
+.dotAnswered {
+    background: var(--success);
+}
+
+.dotNotAnswered {
+    background: var(--error);
+}
+
+.dotReview {
+    background: var(--accent);
+}
+
+.dotNotVisited {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Action Bar ── */
+.actionBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 16px 20px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    backdrop-filter: blur(14px);
+}
+
+.actionGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.actionBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 10px 18px;
+
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+
+    background: transparent;
+
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.actionBtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--text-white);
+}
+
+.actionBtnIcon {
+    font-size: 1rem;
+}
+
+.reviewBtn {
+    composes: actionBtn;
+    border-color: rgba(255, 209, 102, 0.3);
+    color: var(--accent);
+}
+
+.reviewBtn:hover {
+    background: rgba(255, 209, 102, 0.08);
+    border-color: rgba(255, 209, 102, 0.5);
+}
+
+.saveBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 10px 24px;
+
+    border-radius: var(--radius-sm);
     border: none;
 
-    border-radius: 999px;
-
-    background: var(--gradient);
+    background: var(--primary);
 
     color: white;
-
+    font-size: 0.8rem;
     font-weight: 800;
 
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-@media (max-width: 768px) {
-    .question {
-        font-size: 1.3rem;
+.saveBtn:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 16px rgba(58, 134, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* ── Mobile: Navigator Toggle ── */
+.navToggle {
+    display: none;
+
+    position: fixed;
+    bottom: 80px;
+    right: 16px;
+    z-index: 100;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--primary);
+
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 800;
+
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(58, 134, 255, 0.4);
+
+    align-items: center;
+    justify-content: center;
+}
+
+.mobileNav {
+    display: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .body {
+        grid-template-columns: 1fr;
     }
 
-    .questionCard {
-        padding: 12px;
+    .navigator {
+        display: none;
+    }
+
+    .navToggle {
+        display: flex;
+    }
+
+    .mobileNav {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+
+        padding: 24px;
+
+        background: rgba(10, 31, 68, 0.95);
+        backdrop-filter: blur(20px);
+
+        overflow-y: auto;
+    }
+
+    .mobileNavClose {
+        align-self: flex-end;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-white);
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    .questionPanel {
+        border-right: none;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header {
+        padding: 12px 14px;
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .headerRight {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .questionPanel {
+        padding: 20px 16px;
+    }
+
+    .questionText {
+        font-size: 1.05rem;
+    }
+
+    .option {
+        padding: 14px 14px;
+    }
+
+    .optionIndicator {
+        width: 28px;
+        height: 28px;
+        font-size: 0.72rem;
+    }
+
+    .actionBar {
+        padding: 12px 14px;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+
+    .actionBtn {
+        padding: 8px 12px;
+        font-size: 0.72rem;
+    }
+
+    .saveBtn {
+        padding: 8px 16px;
+        font-size: 0.72rem;
+    }
+
+    .actionBtn span {
+        display: none;
+    }
+
+    .navToggle {
+        bottom: 80px;
     }
 }

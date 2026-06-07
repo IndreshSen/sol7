@@ -1,0 +1,8 @@
+.pageLayout {
+    width: 100%;
+    
+    display: flex;
+    flex-direction: column;
+
+    /* DashboardLayout handles background, scrolling, and sidebar padding */
+}

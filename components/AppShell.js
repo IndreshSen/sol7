@@ -19,7 +19,7 @@ export default function AppShell({ children }) {
     "/testseries",
     "/reel",
     "/sat",
-    "sat-question"
+    "/sat-question"
   ];
 
   const isDashboardRoute = dashboardRoutes.some(
