@@ -1,6 +1,6 @@
 .leaderboardCard {
     width: 100%;
-    padding: 20px;
+    padding: 16px;
 
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -23,20 +23,20 @@
     font-weight: 800;
     letter-spacing: 1px;
 
-    margin-bottom: 18px;
+    margin-bottom: 12px;
 }
 
 .rankDetailsRow {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
 
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .rankCircle {
-    width: 72px;
-    height: 72px;
+    width: 60px;
+    height: 60px;
 
     display: flex;
     align-items: center;
@@ -59,10 +59,10 @@
 
 .rankInfo h4 {
     color: var(--text);
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: 800;
 
-    margin-bottom: 4px;
+    margin-bottom: 2px;
 }
 
 .rankInfo p {
@@ -74,15 +74,15 @@
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 8px;
 
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .statItem {
     text-align: center;
 
-    padding: 12px 8px;
+    padding: 8px 6px;
 
     background: var(--primary-50);
     border: 1px solid var(--border-light);

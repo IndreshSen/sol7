@@ -1,88 +1,268 @@
-.battlePass {
-    background: rgba(9, 21, 54, 0.6);
-    border: 1px solid rgba(58, 134, 255, 0.15);
-    border-radius: 20px;
-    padding: 3.5rem;
+.solPass {
     width: 100%;
-}
 
-.passContent {
-    max-width: 900px;
-}
+    padding: 20px;
 
-.passTag {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.15em;
-    color: #3a86ff;
-    margin-bottom: 0.8rem;
-}
-
-.battlePass h2 {
-    font-size: 2rem;
-    font-weight: 900;
-    color: #ffffff;
-    margin-bottom: 1rem;
-}
-
-.battlePass p {
-    color: #798cb9;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-}
-
-.progressContainer {
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    flex-direction: column;
+
+    gap: 16px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(10, 31, 68, 0.95),
+            rgba(18, 45, 95, 0.92));
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.solPass::before {
+    content: "";
+
+    position: absolute;
+
+    top: -100px;
+    right: -100px;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    background: rgba(58, 134, 255, 0.12);
+
+    filter: blur(80px);
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.season {
+    display: inline-block;
+
+    color: var(--accent);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.title {
+    margin: 0;
+
+    color: var(--text-white);
+
+    font-size: 2rem;
+
+    font-weight: 900;
+
+    line-height: 1.1;
+}
+
+.badge {
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 209, 102, 0.15);
+
+    border: 1px solid rgba(255, 209, 102, 0.3);
+
+    color: var(--accent);
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+/* ========================= */
+/* DESCRIPTION */
+/* ========================= */
+
+.desc {
+    color: var(--text-secondary);
+
+    font-size: 1rem;
+
+    line-height: 1.7;
+
+    max-width: 700px;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================= */
+/* BENEFITS */
+/* ========================= */
+
+.benefitGrid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.benefitCard {
+    padding: 12px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+.benefitCard:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(58, 134, 255, 0.4);
+
+    background: rgba(58, 134, 255, 0.08);
+}
+
+.benefitCard h4 {
+    margin-bottom: 8px;
+
+    color: var(--text-white);
+
+    font-size: 1rem;
+
+    font-weight: 700;
+}
+
+.benefitCard p {
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+
+    line-height: 1.5;
+}
+
+/* ========================= */
+/* PROGRESS */
+/* ========================= */
+
+.progressSection {
+    margin-top: 8px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.progressTop {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
 }
 
 .progress {
-    flex: 1;
-    height: 10px;
-    background: #040d21;
+    width: 100%;
+
+    height: 12px;
+
     border-radius: 999px;
+
     overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.08);
 }
 
-.progressFill {
+.fill {
     width: 65%;
     height: 100%;
+
+    border-radius: 999px;
+
     background: linear-gradient(90deg,
-            #3a86ff,
-            #ffd166);
+            var(--accent),
+            var(--accent-strong));
 }
 
-.progressPercent {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #ffffff;
+.comingSoonBanner {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 10px;
+
+    text-align: center;
+
+    border-radius: 16px;
+
+    background: rgba(255, 209, 102, 0.12);
+
+    border: 1px solid rgba(255, 209, 102, 0.25);
+
+    color: var(--accent);
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
 }
 
-/* Tablet */
-@media (max-width: 992px) {
-    .battlePass {
-        padding: 2.5rem;
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 1024px) {
+    .benefitGrid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
-    .battlePass {
-        padding: 2rem 1.5rem;
+    .solPass {
+        padding: 20px;
     }
 
-    .battlePass h2 {
-        font-size: 1.5rem;
-    }
-
-    .progressContainer {
+    .header {
         flex-direction: column;
-        align-items: stretch;
     }
 
-    .progressPercent {
-        text-align: center;
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .benefitGrid {
+        grid-template-columns: 1fr;
     }
 }

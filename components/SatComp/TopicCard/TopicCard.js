@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Playbutton from "../Playbtn/Playbutton"
 import "./TopicCard.css";
 
 import {
@@ -12,6 +13,7 @@ export default function TopicCard({
     topic,
     accentColor,
     stagger,
+    onPlay,
 }) {
     const [open, setOpen] = useState(false);
 
@@ -24,13 +26,7 @@ export default function TopicCard({
         >
             <div className="pa-topic-row">
                 <div className="pa-topic-left">
-                    <div
-                        className="pa-topic-dot"
-                        style={{
-                            background: accentColor,
-                            boxShadow: `0 0 8px ${accentColor}99`,
-                        }}
-                    />
+                    <div className="pa-topic-dot" />
 
                     <div>
                         <div className="pa-topic-name">
@@ -43,23 +39,12 @@ export default function TopicCard({
                     </div>
                 </div>
 
-                <button
-                    className="pa-play-btn"
-                    style={{
-                        background: accentColor,
-                    }}
-                >
-                    <PlayIcon />
-                    PLAY
-                </button>
+                <Playbutton onClick={onPlay} />
             </div>
 
             {topic.t > 0 && (
                 <button
                     className="pa-view-topics"
-                    style={{
-                        color: accentColor,
-                    }}
                     onClick={() =>
                         setOpen(!open)
                     }
@@ -82,10 +67,6 @@ export default function TopicCard({
                             <div
                                 key={i}
                                 className="pa-topic-pill"
-                                style={{
-                                    borderColor: `${accentColor}44`,
-                                    color: accentColor,
-                                }}
                             >
                                 Topic {i + 1}
                             </div>

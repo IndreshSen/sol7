@@ -1,51 +1,34 @@
 .pageLayout {
-    display: flex;
-    gap: clamp(16px, 2vw, 24px);
-    padding: clamp(12px, 2vw, 20px);
-    margin: 0;
     width: 100%;
-    box-sizing: border-box;
-}
-
-.leftPanel,
-.rightPanel {
-    margin-bottom: 0;
-    min-width: 0;
-}
-
-/* Left Side - 40% */
-.leftPanel {
-    flex: 0 0 40%;
-    max-width: 40%;
 
     display: flex;
     flex-direction: column;
-    gap: clamp(16px, 2vw, 20px);
+
+    padding: 20px;
+
+    gap: 20px;
 }
 
-/* Right Side - 60% */
-.rightPanel {
-    flex: 0 0 60%;
-    max-width: 60%;
-    display: flex;
-    flex-direction: column;
-}
+/* PrepArena full width */
 
-/* AgentCard aur BattleButton full width */
-.leftPanel>* {
+.pageLayout>* {
     width: 100%;
+    max-width: 100%;
 }
 
-/* Mobile & Tablet */
+/* Tablet */
+
 @media (max-width: 1024px) {
     .pageLayout {
-        flex-direction: column;
+        padding: 16px;
     }
+}
 
-    .leftPanel,
-    .rightPanel {
-        flex: 1 1 100%;
-        max-width: 100%;
-        width: 100%;
+/* Mobile */
+
+@media (max-width: 768px) {
+    .pageLayout {
+        padding: 12px;
+        gap: 12px;
     }
 }

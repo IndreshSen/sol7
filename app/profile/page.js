@@ -7,8 +7,6 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { broadcastAuthChange, clearAuthCookies } from '@/lib/authBroadcast';
 import styles from './page.module.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { getStoredUserId } from '@/lib/userApi';
 
 
@@ -233,7 +231,6 @@ export default function ProfilePage() {
 
   return (
     <>
-      <Header />
       <div className={styles.profileDashboard}>
         <main className={styles.profileMain}>
           <div className={styles.layout}>
@@ -388,7 +385,6 @@ export default function ProfilePage() {
           <span>{logoutLoading ? 'Signing Out...' : 'Sign Out'}</span>
         </button>
       </section>
-      <Footer />
     </>
   );
 }

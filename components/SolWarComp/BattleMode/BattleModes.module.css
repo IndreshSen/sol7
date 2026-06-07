@@ -1,90 +1,217 @@
 .battleModes {
     width: 100%;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    padding: 20px;
 }
 
-.sectionTitle {
-    font-size: 1.4rem;
+.title {
+    text-align: center;
+
+    color: var(--text-white);
+
+    font-size: 1.8rem;
+
     font-weight: 800;
-    text-transform: uppercase;
-    color: #ffffff;
-    margin-bottom: 2rem;
+
+    margin-bottom: 16px;
 }
 
-.modeGrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+.sliderBox {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 16px;
+
+    margin-bottom: 16px;
+}
+
+.arrowBtn {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border);
+
+    background: rgba(58, 134, 255, .08);
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 1.2rem;
+
+    transition: .3s;
+}
+
+.arrowBtn:hover {
+    background: var(--primary);
+
+    border-color: var(--primary);
 }
 
 .modeCard {
-    background: rgba(9, 21, 54, 0.6);
-    border: 1px solid rgba(58, 134, 255, 0.1);
-    border-radius: 16px;
-    padding: 2rem 1.5rem;
+    flex: 1;
+
+    min-height: 180px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(58, 134, 255, .12),
+            rgba(10, 31, 68, .95));
+
+    border: 1px solid rgba(58, 134, 255, .2);
+
     display: flex;
+
     flex-direction: column;
-    transition: all 0.3s ease;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    position: relative;
 }
 
-.modeCard:hover {
-    border-color: rgba(58, 134, 255, 0.4);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(58, 134, 255, 0.15);
-}
+.icon {
+    font-size: 3rem;
 
-.modeIcon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
+    color: var(--accent);
+
+    margin-bottom: 12px;
 }
 
 .modeCard h3 {
-    color: #ffffff;
-    font-size: 1.1rem;
-    margin-bottom: 0.8rem;
+    color: white;
+
+    font-size: 1.4rem;
+
+    font-weight: 800;
+
+    margin-bottom: 12px;
 }
 
 .modeCard p {
-    color: #798cb9;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    flex-grow: 1;
-    margin-bottom: 2rem;
+    color: var(--text-muted);
+
+    max-width: 260px;
+
+    line-height: 1.6;
 }
 
-.modeEnterBtn {
-    width: 100%;
-    padding: 0.85rem;
-    border-radius: 8px;
-    border: 1px solid rgba(58, 134, 255, 0.2);
-    background: rgba(58, 134, 255, 0.06);
-    color: #8fa0dd;
+.comingSoon {
+    margin-top: 16px;
+
+    background: rgba(255, 183, 3, .15);
+
+    color: var(--accent);
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+
+    font-size: .75rem;
+
     font-weight: 700;
+}
+
+.dots {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.dots span {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .2);
+}
+
+.activeDot {
+    background: var(--accent) !important;
+}
+
+.startBtn {
+    width: 100%;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-size: 1rem;
+
+    font-weight: 800;
+
     cursor: pointer;
-    text-transform: uppercase;
-    transition: all 0.25s ease;
+
+    transition: .3s;
+
+    display: block;
+    margin: 0 auto;
+    /* center */
 }
 
-.modeEnterBtn:hover {
-    background: #3a86ff;
-    color: #ffffff;
-    border-color: #3a86ff;
+.startBtn:hover {
+    transform: translateY(-2px);
 }
 
-/* Tablet */
-@media (max-width: 1200px) {
-    .modeGrid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.startBtn:disabled {
+    opacity: .5;
+
+    cursor: not-allowed;
 }
 
-/* Mobile */
 @media (max-width: 768px) {
-    .modeGrid {
-        grid-template-columns: 1fr;
+    .sliderBox {
+        gap: 10px;
     }
 
-    .sectionTitle {
-        text-align: center;
-        font-size: 1.2rem;
+    .modeCard {
+        min-height: 220px;
+
+        padding: 20px;
+    }
+
+    .icon {
+        font-size: 3rem;
+    }
+
+    .arrowBtn {
+        width: 42px;
+        height: 42px;
     }
 }

@@ -8,6 +8,7 @@ import Breadcrumb from "../Breadcrumb/Breadcrumb";
 import SelectionCard from "../SelectionCard/SelectionCard";
 import SubjectCard from "../SubjectCard/SubjectCard";
 import TopicCard from "../TopicCard/TopicCard";
+import CombatArenaModal from "../ChooseCombatArena/CombatArenaModal";
 
 import {
     EXAMS,
@@ -31,6 +32,9 @@ export default function PrepArena() {
     });
 
     const [animKey, setAnimKey] = useState(0);
+
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [activeTopic, setActiveTopic] = useState(null);
 
     function nav(to, payload) {
         if (to === "s1") {
@@ -210,12 +214,7 @@ export default function PrepArena() {
                         />
 
                         <div className="pa-page-heading">
-                            <h1
-                                className="pa-title"
-                                style={{
-                                    color: accent,
-                                }}
-                            >
+                            <h1 className="pa-title">
                                 {sel.subj?.name}
                             </h1>
 
@@ -231,11 +230,22 @@ export default function PrepArena() {
                                 topic={topic}
                                 accentColor={accent}
                                 stagger={i}
+                                onPlay={() => {
+                                    setActiveTopic(topic);
+                                    setIsModalOpen(true);
+                                }}
                             />
                         ))}
                     </>
                 )}
             </main>
+
+            <CombatArenaModal 
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                subjectName={sel.subj?.name}
+                topicName={activeTopic?.name}
+            />
         </div>
     );
 }

@@ -1,6 +1,6 @@
 .friends {
     width: 100%;
-    padding: 20px;
+    padding: 16px;
 
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -15,7 +15,7 @@
     font-size: 0.95rem;
     font-weight: 800;
     letter-spacing: 1px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
 }
 
 .friend {
@@ -23,8 +23,8 @@
     align-items: center;
     gap: 12px;
 
-    padding: 12px;
-    margin-bottom: 12px;
+    padding: 8px;
+    margin-bottom: 8px;
 
     border-radius: var(--radius-lg);
 
@@ -43,8 +43,8 @@
 
 .friendAvatar {
     position: relative;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
 }
 

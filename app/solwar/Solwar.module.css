@@ -1,45 +1,173 @@
 .solwarPage {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 55% 45%;
+
+  gap: 16px;
+
+  padding: 16px;
+  align-items: start;
+}
+
+/* ========================= */
+/* FULL WIDTH SECTIONS */
+/* ========================= */
+
+.heroSection {
+  grid-column: 1 / -1;
+  grid-row: 1;
   width: 100%;
 }
 
-.heroSection,
-.statsSection,
-.battleModesSection,
-.battlePassSection,
-.ctaSection {
+.statsArea {
+  grid-column: 1 / -1;
+  grid-row: 2;
   width: 100%;
 }
 
-.agentSection {
+.passArea {
+  grid-column: 1 / -1;
+  grid-row: 5;
   width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
 }
 
-.battleButtonSection {
-  width: 100%;
-  display: flex;
-  justify-content: center;
+/* ========================= */
+/* TOP GRID */
+/* ========================= */
+
+.topGrid {
+  display: contents;
 }
 
-.battleButtonSection>* {
-  width: 100%;
-  max-width: 500px;
+.rightColumn {
+  display: contents;
 }
 
-@media (max-width: 768px) {
+/* ========================= */
+/* EXPLICIT PLACEMENTS */
+/* ========================= */
+
+.agentArea {
+  grid-column: 1;
+  grid-row: 3 / span 2;
+  align-self: stretch;
+}
+
+.rightColumn> :nth-child(1) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.rightColumn> :nth-child(2) {
+  grid-column: 2;
+  grid-row: 4;
+}
+
+/* ========================= */
+/* CARD DESIGN */
+/* ========================= */
+
+.statsArea,
+.modeArea,
+.joinArea,
+.passArea {
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  backdrop-filter: blur(12px);
+
+  transition: all 0.3s ease;
+}
+
+.statsArea:hover,
+.modeArea:hover,
+.joinArea:hover,
+.passArea:hover {
+  border-color: rgba(58, 134, 255, 0.35);
+}
+
+/* Removed Hardcoded Heights */
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media (max-width: 1024px) {
   .solwarPage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topGrid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rightColumn {
+    display: flex;
+    flex-direction: column;
     gap: 16px;
   }
 
-  .agentSection {
-    max-width: 100%;
+  /* Reset grid properties */
+  .heroSection,
+  .statsArea,
+  .agentArea,
+  .passArea,
+  .rightColumn> :nth-child(1),
+  .rightColumn> :nth-child(2) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+  .solwarPage {
+    padding: 12px;
+    gap: 12px;
   }
 
-  .battleButtonSection>* {
-    max-width: 100%;
+  .topGrid {
+    gap: 12px;
+  }
+
+  .rightColumn {
+    gap: 12px;
+  }
+
+  .statsArea,
+  .agentArea,
+  .modeArea,
+  .joinArea,
+  .passArea {
+    border-radius: 16px;
+  }
+}
+
+/* ========================= */
+/* SMALL MOBILE */
+/* ========================= */
+
+@media (max-width: 480px) {
+  .solwarPage {
+    padding: 10px;
+  }
+
+  .statsArea,
+  .agentArea,
+  .modeArea,
+  .joinArea,
+  .passArea {
+    border-radius: 14px;
   }
 }

@@ -8,7 +8,7 @@
 
 .main {
   flex: 1;
-  padding: 24px;
+  padding: 16px;
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -17,7 +17,8 @@
 .contentGrid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 24px;
+  gap: 16px;
+  align-items: stretch;
 }
 
 /* Center */
@@ -33,22 +34,43 @@
 
 /* Right */
 .rightPanel {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.rightPanel>* {
-  width: 100%;
+  display: contents;
 }
 
 /* Bottom */
 .bottomPanel {
-  grid-column: 1 / -1;
+  display: contents;
+}
 
-  display: grid;
-  grid-template-columns: 60% 40%;
-  gap: 24px;
+/* Explicit Grid Placements (Desktop) */
+.contentGrid>div:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+.rightPanel> :nth-child(1) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.rightPanel> :nth-child(2) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.rightPanel> :nth-child(3) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.bottomPanel> :first-child {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.bottomPanel> :last-child {
+  grid-column: 2;
+  grid-row: 4;
 }
 
 /* Shared Card Style */
@@ -70,36 +92,36 @@
   transform: translateY(-2px);
 }
 
-/* Right Panel Heights */
-.rightPanel> :nth-child(1) {
-  min-height: 280px;
-}
-
-.rightPanel> :nth-child(2) {
-  min-height: 180px;
-}
-
-.rightPanel> :nth-child(3) {
-  min-height: 220px;
-}
-
-/* Bottom */
-.bottomPanel> :first-child {
-  min-height: 90px;
-}
-
-.bottomPanel> :last-child {
-  min-height: 90px;
-}
+/* Removed Right Panel and Bottom Panel Heights to allow natural content height */
 
 /* Tablet */
 @media (max-width: 1200px) {
   .contentGrid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rightPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
   .bottomPanel {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Reset explicit grid assignments */
+  .contentGrid>div:first-child,
+  .rightPanel> :nth-child(1),
+  .rightPanel> :nth-child(2),
+  .rightPanel> :nth-child(3),
+  .bottomPanel> :first-child,
+  .bottomPanel> :last-child {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 

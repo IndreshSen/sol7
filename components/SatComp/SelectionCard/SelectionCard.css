@@ -20,6 +20,8 @@
 
 .pa-sel-card:hover {
     transform: translateY(-3px);
+    border-color: rgba(58, 134, 255, 0.35);
+    background: rgba(58, 134, 255, 0.04);
 }
 
 .pa-sel-icon {
@@ -33,6 +35,14 @@
     justify-content: center;
 
     flex-shrink: 0;
+
+    background: rgba(58, 134, 255, 0.08);
+    border: 1px solid var(--border);
+    color: var(--primary);
+}
+
+.pa-sel-card:hover .pa-sel-icon {
+    border-color: rgba(58, 134, 255, 0.35);
 }
 
 .pa-sel-icon-text {
@@ -47,6 +57,7 @@
 .pa-sel-label {
     font-size: 15px;
     font-weight: 700;
+    color: var(--text);
 }
 
 .pa-sel-sub {
@@ -60,5 +71,10 @@
     align-items: center;
     justify-content: center;
 
+    color: var(--border);
     transition: all 0.3s ease;
+}
+
+.pa-sel-card:hover .pa-sel-arrow {
+    color: var(--primary);
 }

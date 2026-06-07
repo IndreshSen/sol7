@@ -4,7 +4,7 @@ import styles from "./BattleButton.module.css";
 export default function BattleButton({ children }) {
     return (
         <Link
-            href="/solwar/matchmaking"
+            href="/solwar/direct-combat"
             className={styles.startButton}
         >
             {children || "START"}

@@ -15,7 +15,7 @@ export default function DashboardPage() {
       <main className={styles.main}>
         <div className={styles.contentGrid}>
 
-          <div className={styles.centerPanel}>
+          <div>
             <AgentCard />
           </div>
 

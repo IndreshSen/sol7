@@ -4,46 +4,53 @@ import HeroSection from "@/components/SolWarComp/HeroSection/HeroSection";
 import StatsSection from "@/components/SolWarComp/StatsSection/StatsSection";
 import BattleModes from "@/components/SolWarComp/BattleMode/BattleMode";
 import AgentCard from "@/components/DashboardComp/AgentCard/AgentCard";
-import BattleButton from "@/components/DashboardComp/BattleButton/BattleButton";
 import BattlePass from "@/components/SolWarComp/BattlePass/BattlePass";
-import CTASection from "@/components/SolWarComp/CTA/CTASection";
+import JoinPrivateRoom from "@/components/SolWarComp/JoinPrivateRoom/JoinPrivateRoom";
 
 import styles from "./Solwar.module.css";
 
 export default function SolWarPage() {
   return (
-    <div className={styles.solwarPage}>
+    <main className={styles.solwarPage}>
 
+      {/* Hero */}
       <section className={styles.heroSection}>
         <HeroSection />
       </section>
 
-      <section className={styles.statsSection}>
+      {/* Stats */}
+      <section className={styles.statsArea}>
         <StatsSection />
       </section>
 
-      <section className={styles.agentSection}>
-        <AgentCard />
+      {/* Main Layout */}
+      <section className={styles.topGrid}>
+
+        {/* Left */}
+        <section className={styles.agentArea}>
+          <AgentCard />
+        </section>
+
+        {/* Right */}
+        <div className={styles.rightColumn}>
+
+          <section className={styles.modeArea}>
+            <BattleModes />
+          </section>
+
+          <section className={styles.joinArea}>
+            <JoinPrivateRoom />
+          </section>
+
+        </div>
+
       </section>
 
-      <section className={styles.battleButtonSection}>
-        <BattleButton>
-          START SOL WAR
-        </BattleButton>
-      </section>
-
-      <section className={styles.battleModesSection}>
-        <BattleModes />
-      </section>
-
-      <section className={styles.battlePassSection}>
+      {/* Full Width Battle Pass */}
+      <section className={styles.passArea}>
         <BattlePass />
       </section>
 
-      <section className={styles.ctaSection}>
-        <CTASection />
-      </section>
-
-    </div>
+    </main>
   );
 }

@@ -6,9 +6,6 @@ import "./SelectionCard.css";
 import { ChevronRight } from "../Icons/Icons";
 
 export default function SelectionCard({
-    color,
-    border,
-    glow,
     icon,
     iconText,
     label,
@@ -25,24 +22,10 @@ export default function SelectionCard({
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
             style={{
-                borderColor: hover ? color : border,
-                background: hover
-                    ? glow.replace(/[\d.]+\)$/, "0.22)")
-                    : "var(--bg-card)",
-                boxShadow: hover
-                    ? `0 0 0 1px ${color}33, 0 8px 28px ${glow}`
-                    : "none",
                 animationDelay: `${stagger * 80}ms`,
             }}
         >
-            <div
-                className="pa-sel-icon"
-                style={{
-                    background: glow,
-                    border: `1px solid ${border}`,
-                    color,
-                }}
-            >
+            <div className="pa-sel-icon">
                 {icon || (
                     <span className="pa-sel-icon-text">
                         {iconText}
@@ -51,10 +34,7 @@ export default function SelectionCard({
             </div>
 
             <div className="pa-sel-text">
-                <div
-                    className="pa-sel-label"
-                    style={{ color }}
-                >
+                <div className="pa-sel-label">
                     {label}
                 </div>
 
@@ -63,14 +43,7 @@ export default function SelectionCard({
                 </div>
             </div>
 
-            <div
-                className="pa-sel-arrow"
-                style={{
-                    color: hover
-                        ? color
-                        : "var(--border)",
-                }}
-            >
+            <div className="pa-sel-arrow">
                 <ChevronRight />
             </div>
         </button>

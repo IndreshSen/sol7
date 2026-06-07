@@ -32,6 +32,9 @@
     height: 10px;
     border-radius: 50%;
     flex-shrink: 0;
+
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(255, 209, 102, 0.4);
 }
 
 .pa-topic-name {
@@ -61,13 +64,15 @@
     font-weight: 700;
 
     cursor: pointer;
-    color: #111827;
+    color: white;
+    background: var(--primary);
 
     transition: 0.3s ease;
 }
 
 .pa-play-btn:hover {
     transform: scale(1.05);
+    background: var(--primary-dark);
 }
 
 .pa-view-topics {
@@ -89,6 +94,11 @@
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
+    color: var(--primary);
+}
+
+.pa-view-topics:hover {
+    color: var(--primary-light);
 }
 
 .pa-topics-list {
@@ -103,8 +113,11 @@
     padding: 6px 12px;
 
     border-radius: 999px;
-    border: 1px solid;
+    border: 1px solid rgba(58, 134, 255, 0.4);
 
     font-size: 12px;
     font-weight: 600;
+
+    color: var(--primary);
+    background: rgba(58, 134, 255, 0.08);
 }

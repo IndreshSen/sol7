@@ -1,0 +1,101 @@
+.questionCard {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.questionBox {
+    padding: 24px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+}
+
+.label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.question {
+    color: var(--text-white);
+
+    line-height: 1.5;
+
+    font-size: 1.8rem;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.option {
+    width: 100%;
+
+    padding: 20px;
+
+    text-align: left;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    color: var(--text-white);
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.option:hover {
+    border-color: var(--primary);
+}
+
+.submitBtn {
+    height: 60px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .question {
+        font-size: 1.3rem;
+    }
+
+    .questionCard {
+        padding: 12px;
+    }
+}
